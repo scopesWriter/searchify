@@ -88,14 +88,16 @@ public struct LDSRCHFilterChip: View {
     public let label: String
     public let isSelected: Bool
     public let action: () -> Void
+    public var selectedColor: Color = .blue
+    public var unselectedColor: Color = .gray.opacity(0.2)
+    public var textColor: Color = .primary
 
-    public init(
-        label: String,
-        isSelected: Bool,
-        action: @escaping () -> Void
-    ) {
+    public init(label: String, isSelected: Bool, selectedColor: Color = .blue, unselectedColor: Color = .gray.opacity(0.2), textColor: Color = .primary, action: @escaping () -> Void) {
         self.label = label
         self.isSelected = isSelected
+        self.selectedColor = selectedColor
+        self.unselectedColor = unselectedColor
+        self.textColor = textColor
         self.action = action
     }
 
@@ -104,8 +106,8 @@ public struct LDSRCHFilterChip: View {
             Text(label)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
-                .background(isSelected ? Color.blue : Color.gray.opacity(0.2))
-                .foregroundColor(isSelected ? .white : .primary)
+                .background(isSelected ? selectedColor : unselectedColor)
+                .foregroundColor(isSelected ? .white : textColor)
                 .cornerRadius(16)
         }
     }
@@ -114,10 +116,12 @@ public struct LDSRCHFilterChip: View {
 public struct LDSRCHSortMenu: View {
     @Binding public var selectedIndex: Int
     public let options: [String]
+    public var accentColor: Color = .blue
 
-    public init(selectedIndex: Binding<Int>, options: [String]) {
+    public init(selectedIndex: Binding<Int>, options: [String], accentColor: Color = .blue) {
         _selectedIndex = selectedIndex
         self.options = options
+        self.accentColor = accentColor
     }
 
     public var body: some View {
@@ -127,23 +131,34 @@ public struct LDSRCHSortMenu: View {
             }
         }
         .pickerStyle(SegmentedPickerStyle())
+        .accentColor(accentColor)
     }
 }
 
 public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
     public let results: [Result]
-    //TODO: - need a closure for select action
+    public var titleFont: Font = .headline
+    public var subtitleFont: Font = .subheadline
+    public var subtitleColor: Color = .gray
 
-    public init(results: [Result]) {
+    public init(
+        results: [Result],
+        titleFont: Font = .headline,
+        subtitleFont: Font = .subheadline,
+        subtitleColor: Color = .gray
+    ) {
         self.results = results
+        self.titleFont = titleFont
+        self.subtitleFont = subtitleFont
+        self.subtitleColor = subtitleColor
     }
 
     public var body: some View {
         List(results) { item in
             VStack(alignment: .leading) {
-                Text(item.title).font(.headline)
+                Text(item.title).font(titleFont)
                 if let subtitle = item.subtitle {
-                    Text(subtitle).font(.subheadline).foregroundColor(.gray)
+                    Text(subtitle).font(subtitleFont).foregroundColor(subtitleColor)
                 }
             }
         }
