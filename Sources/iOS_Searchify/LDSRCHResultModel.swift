@@ -11,6 +11,7 @@ public struct LDSRCHResultModel: LDSRCHStorable, Identifiable, Codable {
     public let id: UUID
     public let title: String
     public let subtitle: String?
+    public let price: Double?
     public let codableMetadata: [String: AnyCodable]?
 
     public init(
@@ -23,6 +24,7 @@ public struct LDSRCHResultModel: LDSRCHStorable, Identifiable, Codable {
         self.title = title
         self.subtitle = subtitle
         codableMetadata = metadata
+        price = nil
     }
 
     /// Conforming to LDSRCHStorable's required metadata
