@@ -18,13 +18,14 @@ public struct LDSRCHResultModel: LDSRCHStorable, Identifiable, Codable {
         id: UUID = UUID(),
         title: String,
         subtitle: String? = nil,
+        price: Double? = nil,
         metadata: [String: AnyCodable]? = nil
     ) {
         self.id = id
         self.title = title
         self.subtitle = subtitle
+        self.price = price
         codableMetadata = metadata
-        price = nil
     }
 
     /// Conforming to LDSRCHStorable's required metadata
