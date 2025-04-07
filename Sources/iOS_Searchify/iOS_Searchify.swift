@@ -48,21 +48,37 @@ import SwiftUI
 
 public struct LDSRCHSearchBar: View {
     @Binding var text: String
-    public var placeholder: String = "Search"
+    public var placeholder: String
+    public var backgroundColor: Color
+    public var cornerRadius: CGFloat
+    public var iconColor: Color
+    public var textColor: Color
 
-    public init(text: Binding<String>, placeholder: String = "Search") {
+    public init(
+        text: Binding<String>,
+        placeholder: String = "Search",
+        backgroundColor: Color = Color(.systemGray6),
+        cornerRadius: CGFloat = 8,
+        iconColor: Color = .gray,
+        textColor: Color = .primary
+    ) {
         _text = text
         self.placeholder = placeholder
+        self.backgroundColor = backgroundColor
+        self.cornerRadius = cornerRadius
+        self.iconColor = iconColor
+        self.textColor = textColor
     }
 
     public var body: some View {
         HStack {
             Image(systemName: "magnifyingglass")
+                .foregroundColor(iconColor)
             TextField(placeholder, text: $text)
-                .textFieldStyle(PlainTextFieldStyle())
+                .foregroundColor(textColor)
                 .padding(8)
-                .background(Color(.systemGray6))
-                .cornerRadius(8)
+                .background(backgroundColor)
+                .cornerRadius(cornerRadius)
         }
         .padding(.horizontal)
     }
