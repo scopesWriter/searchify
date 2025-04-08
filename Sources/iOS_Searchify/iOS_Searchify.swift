@@ -116,22 +116,38 @@ public struct LDSRCHFilterChip: View {
 public struct LDSRCHSortMenu: View {
     @Binding public var selectedIndex: Int
     public let options: [String]
-    public var accentColor: Color = .blue
+    public var label: String = "Sort By"
 
-    public init(selectedIndex: Binding<Int>, options: [String], accentColor: Color = .blue) {
-        _selectedIndex = selectedIndex
+    public init(selectedIndex: Binding<Int>, options: [String], label: String = "Sort By") {
+        self._selectedIndex = selectedIndex
         self.options = options
-        self.accentColor = accentColor
+        self.label = label
     }
 
     public var body: some View {
-        Picker("Sort By", selection: $selectedIndex) {
-            ForEach(0 ..< options.count, id: \..self) { index in
-                Text(options[index])
+        Menu {
+            ForEach(options.indices, id: \..self) { index in
+                Button(action: {
+                    selectedIndex = index
+                }) {
+                    HStack {
+                        Text(options[index])
+                        if selectedIndex == index {
+                            Image(systemName: "checkmark")
+                        }
+                    }
+                }
             }
+        } label: {
+            HStack {
+                Text("\(label): \(options[selectedIndex])")
+                Image(systemName: "chevron.down")
+            }
+            .padding(.horizontal)
+            .padding(.vertical, 6)
+            .background(Color(.systemGray5))
+            .cornerRadius(8)
         }
-        .pickerStyle(SegmentedPickerStyle())
-        .accentColor(accentColor)
     }
 }
 
