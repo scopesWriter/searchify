@@ -119,7 +119,7 @@ public struct LDSRCHSortMenu: View {
     public var label: String = "Sort By"
 
     public init(selectedIndex: Binding<Int>, options: [String], label: String = "Sort By") {
-        self._selectedIndex = selectedIndex
+        _selectedIndex = selectedIndex
         self.options = options
         self.label = label
     }
@@ -178,5 +178,58 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
                 }
             }
         }
+    }
+}
+
+public struct LDSRCHRecentSearchList: View {
+    private let storageKey: String
+    public var onSelect: (String) -> Void
+    public var showClearButton: Bool
+
+    @State private var recentSearches: [String] = []
+
+    public init(
+        storageKey: String = "recent_searches",
+        showClearButton: Bool = true,
+        onSelect: @escaping (String) -> Void
+    ) {
+        self.storageKey = storageKey
+        self.showClearButton = showClearButton
+        self.onSelect = onSelect
+    }
+
+    public var body: some View {
+        List {
+            Section(header: Text("Recent Searches")) {
+                ForEach(recentSearches, id: \.self) { term in
+                    Button(action: {
+                        onSelect(term)
+                    }) {
+                        Text(term)
+                    }
+                }
+                if showClearButton && !recentSearches.isEmpty {
+                    if #available(iOS 15.0, *) {
+                        Button("Clear All", role: .destructive) {
+                            clearAll()
+                        }
+                    } else {
+                        Button("Clear All") {
+                            clearAll()
+                        }
+                    }
+                }
+            }
+        }
+        .onAppear(perform: load)
+    }
+
+    private func load() {
+        recentSearches = UserDefaults.standard.stringArray(forKey: storageKey) ?? []
+    }
+
+    private func clearAll() {
+        UserDefaults.standard.removeObject(forKey: storageKey)
+        recentSearches = []
     }
 }
