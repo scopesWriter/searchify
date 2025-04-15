@@ -7,7 +7,7 @@ import PackageDescription
 let package = Package(
     name: "iOS_Searchify",
     platforms: [
-        .iOS(.v14) // Minimum supported iOS version
+        .iOS(.v15) // Minimum supported iOS version
     ],
     products: [
         .library(

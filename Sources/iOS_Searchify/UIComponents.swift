@@ -8,6 +8,8 @@
 // UI Components
 import SwiftUI
 
+import SwiftUI
+
 public struct LDSRCHSearchBar: View {
     @Binding var text: String
     public var placeholder: String
@@ -17,6 +19,9 @@ public struct LDSRCHSearchBar: View {
     public var textColor: Color
     public var font: Font
     public var padding: EdgeInsets
+    public var onSearch: (() -> Void)? = nil
+    
+    @FocusState private var isFocused: Bool
     
     public init(
         text: Binding<String>,
@@ -26,7 +31,8 @@ public struct LDSRCHSearchBar: View {
         iconColor: Color = .gray,
         textColor: Color = .primary,
         font: Font = .body,
-        padding: EdgeInsets = EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8)
+        padding: EdgeInsets = EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8),
+        onSearch: (() -> Void)? = nil
     ) {
         _text = text
         self.placeholder = placeholder
@@ -36,18 +42,25 @@ public struct LDSRCHSearchBar: View {
         self.textColor = textColor
         self.font = font
         self.padding = padding
+        self.onSearch = onSearch
     }
     
     public var body: some View {
         HStack {
             Image(systemName: "magnifyingglass")
                 .foregroundColor(iconColor)
+            
             TextField(placeholder, text: $text)
+                .focused($isFocused)
                 .foregroundColor(textColor)
                 .font(font)
                 .padding(padding)
                 .background(backgroundColor)
                 .cornerRadius(cornerRadius)
+                .submitLabel(.search)
+                .onSubmit {
+                    onSearch?()
+                }
         }
         .padding(.horizontal)
     }
@@ -186,78 +199,6 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
     }
 }
 
-//public struct LDSRCHRecentSearchList: View {
-//    private let storageKey: String
-//    public var onSelect: (String) -> Void
-//    public var showClearButton: Bool
-//    public var font: Font
-//    public var headerColor: Color
-//    public var textColor: Color
-//    public var clearButtonColor: Color
-//    
-//    @State private var recentSearches: [String] = []
-//    
-//    public init(
-//        storageKey: String = "recent_searches",
-//        showClearButton: Bool = true,
-//        font: Font = .body,
-//        headerColor: Color = .primary,
-//        textColor: Color = .primary,
-//        clearButtonColor: Color = .red,
-//        onSelect: @escaping (String) -> Void
-//    ) {
-//        self.storageKey = storageKey
-//        self.showClearButton = showClearButton
-//        self.font = font
-//        self.headerColor = headerColor
-//        self.textColor = textColor
-//        self.clearButtonColor = clearButtonColor
-//        self.onSelect = onSelect
-//    }
-//    
-//    public var body: some View {
-//        List {
-//            Section(header: Text("Recent Searches").foregroundColor(headerColor)) {
-//                ForEach(recentSearches, id: \.self) { term in
-//                    Button(action: {
-//                        onSelect(term)
-//                    }) {
-//                        Text(term)
-//                            .font(font)
-//                            .foregroundColor(textColor)
-//                    }
-//                }
-//                if showClearButton && !recentSearches.isEmpty {
-//                    if #available(iOS 15.0, *) {
-//                        Button("Clear All", role: .destructive) {
-//                            clearAll()
-//                        }
-//                        .foregroundColor(clearButtonColor)
-//                    } else {
-//                        Button("Clear All") {
-//                            clearAll()
-//                        }
-//                        .foregroundColor(clearButtonColor)
-//                    }
-//                }
-//            }
-//        }
-//        .onAppear(perform: load)
-//    }
-//    
-//    private func load() {
-//        recentSearches = UserDefaults.standard.stringArray(forKey: storageKey) ?? []
-//    }
-//    
-//    private func clearAll() {
-//        UserDefaults.standard.removeObject(forKey: storageKey)
-//        recentSearches = []
-//    }
-//}
-
-
-import SwiftUI
-
 public struct LDSRCHRecentSearchList: View {
     private let storageKey: String
     public var onSelect: (String) -> Void
@@ -266,9 +207,9 @@ public struct LDSRCHRecentSearchList: View {
     public var headerColor: Color
     public var textColor: Color
     public var clearButtonColor: Color
-
+    
     @State private var recentSearches: [String] = []
-
+    
     public init(
         storageKey: String = "recent_searches",
         showClearButton: Bool = true,
@@ -286,7 +227,7 @@ public struct LDSRCHRecentSearchList: View {
         self.clearButtonColor = clearButtonColor
         self.onSelect = onSelect
     }
-
+    
     public var body: some View {
         List {
             Section(header: Text("Recent Searches").foregroundColor(headerColor)) {
@@ -316,21 +257,11 @@ public struct LDSRCHRecentSearchList: View {
         }
         .onAppear(perform: load)
     }
-
-    public static func saveSearchKey(_ key: String, storageKey: String = "recent_searches", maxCount: Int = 10) {
-        let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
-        var existing = UserDefaults.standard.stringArray(forKey: storageKey) ?? []
-        existing.removeAll(where: { $0.caseInsensitiveCompare(trimmed) == .orderedSame })
-        existing.insert(trimmed, at: 0)
-        existing = Array(existing.prefix(maxCount))
-        UserDefaults.standard.set(existing, forKey: storageKey)
-    }
-
+    
     private func load() {
         recentSearches = UserDefaults.standard.stringArray(forKey: storageKey) ?? []
     }
-
+    
     private func clearAll() {
         UserDefaults.standard.removeObject(forKey: storageKey)
         recentSearches = []
