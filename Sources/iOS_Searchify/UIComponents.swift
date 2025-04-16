@@ -46,6 +46,37 @@ public struct LDSRCHSearchBar: View {
         self.onSearch = onSearch
     }
     
+    //    public var body: some View {
+    //        HStack {
+    //            Image(systemName: "magnifyingglass")
+    //                .foregroundColor(iconColor)
+    //
+    //            ZStack(alignment: .leading) {
+    //                if text.isEmpty {
+    //                    Text(placeholder)
+    //                        .foregroundColor(textColor.opacity(0.5))
+    //                        .font(font)
+    //                        .padding(padding)
+    //                        .background(placeholderBackgroundColor)
+    //                        .cornerRadius(cornerRadius)
+    //                }
+    //
+    //                TextField("", text: $text)
+    //                    .focused($isFocused)
+    //                    .foregroundColor(textColor)
+    //                    .font(font)
+    //                    .padding(padding)
+    //                    .background(backgroundColor)
+    //                    .cornerRadius(cornerRadius)
+    //                    .submitLabel(.search)
+    //                    .onSubmit {
+    //                        onSearch?()
+    //                    }
+    //            }
+    //        }
+    //        .padding(.horizontal)
+    //    }
+    
     public var body: some View {
         HStack {
             Image(systemName: "magnifyingglass")
@@ -70,6 +101,16 @@ public struct LDSRCHSearchBar: View {
                     .cornerRadius(cornerRadius)
                     .submitLabel(.search)
                     .onSubmit {
+                        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                        guard !trimmed.isEmpty else { return }
+                        
+                        var recent = UserDefaults.standard.stringArray(forKey: "recent_searches") ?? []
+                        if !recent.contains(where: { $0.caseInsensitiveCompare(trimmed) == .orderedSame }) {
+                            recent.insert(trimmed, at: 0)
+                            recent = Array(recent.prefix(10))
+                            UserDefaults.standard.set(recent, forKey: "recent_searches")
+                        }
+                        
                         onSearch?()
                     }
             }
