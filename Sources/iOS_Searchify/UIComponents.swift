@@ -8,7 +8,7 @@
 // UI Components
 import SwiftUI
 
- public struct LDSRCHSearchBar: View {
+public struct LDSRCHSearchBar: View {
     @Binding var text: String
     public var placeholder: String
     public var backgroundColor: Color
@@ -90,9 +90,9 @@ import SwiftUI
 
         onSearch?()
     }
- }
+}
 
-//public struct LDSRCHSearchBar: View {
+// public struct LDSRCHSearchBar: View {
 //    @Binding var text: String
 //    @State private var showHistory: Bool = false
 //    public var onSearch: (() -> Void)?
@@ -195,7 +195,7 @@ import SwiftUI
 //        showHistory = false
 //        onSearch?()
 //    }
-//}
+// }
 
 public struct LDSRCHFilterChip: View {
     public let label: String
@@ -330,102 +330,8 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
     }
 }
 
- public struct LDSRCHRecentSearchList: View {
-    private let storageKey: String
-    public var onSelect: (String) -> Void
-    public var showClearButton: Bool
-    public var font: Font
-    public var headerColor: Color
-    public var textColor: Color
-    public var clearButtonColor: Color
-    public var itemDeleteIcon: String
-    public var itemDeleteTint: Color
-
-    @State private var recentSearches: [String] = []
-
-    public init(
-        storageKey: String = "recent_searches",
-        showClearButton: Bool = true,
-        font: Font = .body,
-        headerColor: Color = .primary,
-        textColor: Color = .primary,
-        clearButtonColor: Color = .red,
-        itemDeleteIcon: String = "xmark.circle.fill",
-        itemDeleteTint: Color = .red,
-        onSelect: @escaping (String) -> Void
-    ) {
-        self.storageKey = storageKey
-        self.showClearButton = showClearButton
-        self.font = font
-        self.headerColor = headerColor
-        self.textColor = textColor
-        self.clearButtonColor = clearButtonColor
-        self.itemDeleteIcon = itemDeleteIcon
-        self.itemDeleteTint = itemDeleteTint
-        self.onSelect = onSelect
-    }
-
-    public var body: some View {
-        List {
-            Section(header: Text("Recent Searches").foregroundColor(headerColor)) {
-                ForEach(recentSearches, id: \.self) { term in
-                    HStack {
-                        Button(action: {
-                            onSelect(term)
-                        }) {
-                            Text(term)
-                                .font(font)
-                                .foregroundColor(textColor)
-                        }
-
-                        Spacer()
-
-                        Button(action: {
-                            delete(term: term)
-                        }) {
-                            Image(systemName: itemDeleteIcon)
-                                .foregroundColor(itemDeleteTint)
-                        }
-                        .buttonStyle(BorderlessButtonStyle())
-                    }
-                }
-
-                if showClearButton && !recentSearches.isEmpty {
-                    if #available(iOS 15.0, *) {
-                        Button("Clear All", role: .destructive) {
-                            clearAll()
-                        }
-                        .foregroundColor(clearButtonColor)
-                    } else {
-                        Button("Clear All") {
-                            clearAll()
-                        }
-                        .foregroundColor(clearButtonColor)
-                    }
-                }
-            }
-        }
-        .onAppear(perform: load)
-    }
-
-    private func load() {
-        recentSearches = UserDefaults.standard.stringArray(forKey: storageKey) ?? []
-    }
-
-    private func delete(term: String) {
-        recentSearches.removeAll { $0 == term }
-        UserDefaults.standard.setValue(recentSearches, forKey: storageKey)
-    }
-
-    private func clearAll() {
-        UserDefaults.standard.removeObject(forKey: storageKey)
-        recentSearches = []
-    }
- }
-
 // public struct LDSRCHRecentSearchList: View {
 //    private let storageKey: String
-//    private let maxStoredKeys: Int
 //    public var onSelect: (String) -> Void
 //    public var showClearButton: Bool
 //    public var font: Font
@@ -439,7 +345,6 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
 //
 //    public init(
 //        storageKey: String = "recent_searches",
-//        maxStoredKeys: Int = 10,
 //        showClearButton: Bool = true,
 //        font: Font = .body,
 //        headerColor: Color = .primary,
@@ -450,7 +355,6 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
 //        onSelect: @escaping (String) -> Void
 //    ) {
 //        self.storageKey = storageKey
-//        self.maxStoredKeys = maxStoredKeys
 //        self.showClearButton = showClearButton
 //        self.font = font
 //        self.headerColor = headerColor
@@ -506,12 +410,10 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
 //
 //    private func load() {
 //        recentSearches = UserDefaults.standard.stringArray(forKey: storageKey) ?? []
-//        recentSearches = Array(recentSearches.prefix(maxStoredKeys))
 //    }
 //
 //    private func delete(term: String) {
 //        recentSearches.removeAll { $0 == term }
-//        recentSearches = Array(recentSearches.prefix(maxStoredKeys))
 //        UserDefaults.standard.setValue(recentSearches, forKey: storageKey)
 //    }
 //
@@ -521,7 +423,105 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
 //    }
 // }
 
-//public struct LDSRCHRecentSearchList: View {
+public struct LDSRCHRecentSearchList: View {
+    private let storageKey: String
+    private let maxStoredKeys: Int
+    public var onSelect: (String) -> Void
+    public var showClearButton: Bool
+    public var font: Font
+    public var headerColor: Color
+    public var textColor: Color
+    public var clearButtonColor: Color
+    public var itemDeleteIcon: String
+    public var itemDeleteTint: Color
+
+    @State private var recentSearches: [String] = []
+
+    public init(
+        storageKey: String = "recent_searches",
+        maxStoredKeys: Int = 10,
+        showClearButton: Bool = true,
+        font: Font = .body,
+        headerColor: Color = .primary,
+        textColor: Color = .primary,
+        clearButtonColor: Color = .red,
+        itemDeleteIcon: String = "xmark.circle.fill",
+        itemDeleteTint: Color = .red,
+        onSelect: @escaping (String) -> Void
+    ) {
+        self.storageKey = storageKey
+        self.maxStoredKeys = maxStoredKeys
+        self.showClearButton = showClearButton
+        self.font = font
+        self.headerColor = headerColor
+        self.textColor = textColor
+        self.clearButtonColor = clearButtonColor
+        self.itemDeleteIcon = itemDeleteIcon
+        self.itemDeleteTint = itemDeleteTint
+        self.onSelect = onSelect
+    }
+
+    public var body: some View {
+        List {
+            Section(header: Text("Recent Searches").foregroundColor(headerColor)) {
+                ForEach(recentSearches, id: \.self) { term in
+                    HStack {
+                        Button(action: {
+                            onSelect(term)
+                        }) {
+                            Text(term)
+                                .font(font)
+                                .foregroundColor(textColor)
+                        }
+
+                        Spacer()
+
+                        Button(action: {
+                            delete(term: term)
+                        }) {
+                            Image(systemName: itemDeleteIcon)
+                                .foregroundColor(itemDeleteTint)
+                        }
+                        .buttonStyle(BorderlessButtonStyle())
+                    }
+                }
+
+                if showClearButton && !recentSearches.isEmpty {
+                    if #available(iOS 15.0, *) {
+                        Button("Clear All", role: .destructive) {
+                            clearAll()
+                        }
+                        .foregroundColor(clearButtonColor)
+                    } else {
+                        Button("Clear All") {
+                            clearAll()
+                        }
+                        .foregroundColor(clearButtonColor)
+                    }
+                }
+            }
+        }
+        .onAppear(perform: load)
+    }
+
+    private func load() {
+        recentSearches = UserDefaults.standard.stringArray(forKey: storageKey) ?? []
+        recentSearches = Array(recentSearches.prefix(maxStoredKeys))
+    }
+
+    private func delete(term: String) {
+        recentSearches.removeAll { $0 == term }
+        recentSearches = Array(recentSearches.prefix(maxStoredKeys))
+        UserDefaults.standard.setValue(recentSearches, forKey: storageKey)
+    }
+
+    private func clearAll() {
+        UserDefaults.standard.removeObject(forKey: storageKey)
+        recentSearches = []
+    }
+}
+
+// public struct LDSRCHRecentSearchList: View {
 //    @Binding var searchText: String
 //    public var onSubmit: () -> Void
 //    public var onSelect: (String) -> Void
@@ -599,4 +599,4 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
 //        UserDefaults.standard.removeObject(forKey: "recent_searches")
 //        recentSearches = []
 //    }
-//}
+// }
