@@ -8,95 +8,8 @@
 // UI Components
 import SwiftUI
 
-//public struct LDSRCHSearchBar: View {
-//    @Binding var text: String
-//    public var placeholder: String
-//    public var backgroundColor: Color
-//    public var cornerRadius: CGFloat
-//    public var iconColor: Color
-//    public var textColor: Color
-//    public var font: Font
-//    public var padding: EdgeInsets
-//    public var placeholderBackgroundColor: Color
-//    public var onSearch: (() -> Void)?
-//
-//    @FocusState private var isFocused: Bool
-//
-//    public init(
-//        text: Binding<String>,
-//        placeholder: String = "Search",
-//        backgroundColor: Color = Color(.systemGray6),
-//        cornerRadius: CGFloat = 8,
-//        iconColor: Color = .gray,
-//        textColor: Color = .primary,
-//        font: Font = .body,
-//        padding: EdgeInsets = EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8),
-//        placeholderBackgroundColor: Color = Color.clear,
-//        onSearch: (() -> Void)? = nil
-//    ) {
-//        _text = text
-//        self.placeholder = placeholder
-//        self.backgroundColor = backgroundColor
-//        self.cornerRadius = cornerRadius
-//        self.iconColor = iconColor
-//        self.textColor = textColor
-//        self.font = font
-//        self.padding = padding
-//        self.placeholderBackgroundColor = placeholderBackgroundColor
-//        self.onSearch = onSearch
-//    }
-//
-//    public var body: some View {
-//        HStack {
-//            Image(systemName: "magnifyingglass")
-//                .foregroundColor(iconColor)
-//
-//            ZStack(alignment: .leading) {
-//                if text.isEmpty {
-//                    Text(placeholder)
-//                        .foregroundColor(textColor.opacity(0.5))
-//                        .font(font)
-//                        .padding(padding)
-//                        .background(placeholderBackgroundColor)
-//                        .cornerRadius(cornerRadius)
-//                }
-//
-//                TextField("", text: $text)
-//                    .focused($isFocused)
-//                    .foregroundColor(textColor)
-//                    .font(font)
-//                    .padding(padding)
-//                    .background(backgroundColor)
-//                    .cornerRadius(cornerRadius)
-//                    .submitLabel(.search)
-//                    .onSubmit {
-//                        handleSearchSubmit()
-//                    }
-//            }
-//        }
-//        .padding(.horizontal)
-//    }
-//
-//    private func handleSearchSubmit() {
-//        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-//        guard !trimmed.isEmpty else { return }
-//
-//        var recent = UserDefaults.standard.stringArray(forKey: "recent_searches") ?? []
-//        if !recent.contains(where: { $0.caseInsensitiveCompare(trimmed) == .orderedSame }) {
-//            recent.insert(trimmed, at: 0)
-//            recent = Array(recent.prefix(10))
-//            UserDefaults.standard.set(recent, forKey: "recent_searches")
-//        }
-//
-//        onSearch?()
-//    }
-//}
-
- public struct LDSRCHSearchBar: View {
+public struct LDSRCHSearchBar: View {
     @Binding var text: String
-    @State private var showHistory: Bool = false
-    public var onSearch: (() -> Void)?
-
     public var placeholder: String
     public var backgroundColor: Color
     public var cornerRadius: CGFloat
@@ -105,6 +18,7 @@ import SwiftUI
     public var font: Font
     public var padding: EdgeInsets
     public var placeholderBackgroundColor: Color
+    public var onSearch: (() -> Void)?
 
     @FocusState private var isFocused: Bool
 
@@ -133,26 +47,21 @@ import SwiftUI
     }
 
     public var body: some View {
-        VStack(spacing: 8) {
-            HStack {
-                Image(systemName: "magnifyingglass")
-                    .foregroundColor(iconColor)
+        HStack {
+            Image(systemName: "magnifyingglass")
+                .foregroundColor(iconColor)
 
-                ZStack(alignment: .leading) {
-                    if text.isEmpty {
-                        Text(placeholder)
-                            .foregroundColor(textColor.opacity(0.5))
-                            .font(font)
-                            .padding(padding)
-                            .background(placeholderBackgroundColor)
-                            .cornerRadius(cornerRadius)
-                    }
+            ZStack(alignment: .leading) {
+                if text.isEmpty {
+                    Text(placeholder)
+                        .foregroundColor(textColor.opacity(0.5))
+                        .font(font)
+                        .padding(padding)
+                        .background(placeholderBackgroundColor)
+                        .cornerRadius(cornerRadius)
+                }
 
-                    TextField("", text: $text, onEditingChanged: { editing in
-                        if editing {
-                            showHistory = true
-                        }
-                    })
+                TextField("", text: $text)
                     .focused($isFocused)
                     .foregroundColor(textColor)
                     .font(font)
@@ -163,22 +72,9 @@ import SwiftUI
                     .onSubmit {
                         handleSearchSubmit()
                     }
-                }
-            }
-            .padding(.horizontal)
-
-            if showHistory {
-                LDSRCHRecentSearchList(
-                    searchText: $text,
-                    onSelect: { selected in
-                        text = selected
-                        handleSearchSubmit()
-                    }, onSubmit: {
-                        handleSearchSubmit()
-                    }
-                )
             }
         }
+        .padding(.horizontal)
     }
 
     private func handleSearchSubmit() {
@@ -192,10 +88,114 @@ import SwiftUI
             UserDefaults.standard.set(recent, forKey: "recent_searches")
         }
 
-        showHistory = false
         onSearch?()
     }
- }
+}
+
+// public struct LDSRCHSearchBar: View {
+//    @Binding var text: String
+//    @State private var showHistory: Bool = false
+//    public var onSearch: (() -> Void)?
+//
+//    public var placeholder: String
+//    public var backgroundColor: Color
+//    public var cornerRadius: CGFloat
+//    public var iconColor: Color
+//    public var textColor: Color
+//    public var font: Font
+//    public var padding: EdgeInsets
+//    public var placeholderBackgroundColor: Color
+//
+//    @FocusState private var isFocused: Bool
+//
+//    public init(
+//        text: Binding<String>,
+//        placeholder: String = "Search",
+//        backgroundColor: Color = Color(.systemGray6),
+//        cornerRadius: CGFloat = 8,
+//        iconColor: Color = .gray,
+//        textColor: Color = .primary,
+//        font: Font = .body,
+//        padding: EdgeInsets = EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8),
+//        placeholderBackgroundColor: Color = Color.clear,
+//        onSearch: (() -> Void)? = nil
+//    ) {
+//        _text = text
+//        self.placeholder = placeholder
+//        self.backgroundColor = backgroundColor
+//        self.cornerRadius = cornerRadius
+//        self.iconColor = iconColor
+//        self.textColor = textColor
+//        self.font = font
+//        self.padding = padding
+//        self.placeholderBackgroundColor = placeholderBackgroundColor
+//        self.onSearch = onSearch
+//    }
+//
+//    public var body: some View {
+//        VStack(spacing: 8) {
+//            HStack {
+//                Image(systemName: "magnifyingglass")
+//                    .foregroundColor(iconColor)
+//
+//                ZStack(alignment: .leading) {
+//                    if text.isEmpty {
+//                        Text(placeholder)
+//                            .foregroundColor(textColor.opacity(0.5))
+//                            .font(font)
+//                            .padding(padding)
+//                            .background(placeholderBackgroundColor)
+//                            .cornerRadius(cornerRadius)
+//                    }
+//
+//                    TextField("", text: $text, onEditingChanged: { editing in
+//                        if editing {
+//                            showHistory = true
+//                        }
+//                    })
+//                    .focused($isFocused)
+//                    .foregroundColor(textColor)
+//                    .font(font)
+//                    .padding(padding)
+//                    .background(backgroundColor)
+//                    .cornerRadius(cornerRadius)
+//                    .submitLabel(.search)
+//                    .onSubmit {
+//                        handleSearchSubmit()
+//                    }
+//                }
+//            }
+//            .padding(.horizontal)
+//
+//            if showHistory {
+//                LDSRCHRecentSearchList(
+//                    searchText: $text,
+//                    onSelect: { selected in
+//                        text = selected
+//                        handleSearchSubmit()
+//                    }, onSubmit: {
+//                        handleSearchSubmit()
+//                    }
+//                )
+//            }
+//        }
+//    }
+//
+//    private func handleSearchSubmit() {
+//        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+//        guard !trimmed.isEmpty else { return }
+//
+//        var recent = UserDefaults.standard.stringArray(forKey: "recent_searches") ?? []
+//        if !recent.contains(where: { $0.caseInsensitiveCompare(trimmed) == .orderedSame }) {
+//            recent.insert(trimmed, at: 0)
+//            recent = Array(recent.prefix(10))
+//            UserDefaults.standard.set(recent, forKey: "recent_searches")
+//        }
+//
+//        showHistory = false
+//        onSearch?()
+//    }
+// }
 
 public struct LDSRCHFilterChip: View {
     public let label: String
