@@ -8,8 +8,95 @@
 // UI Components
 import SwiftUI
 
+// public struct LDSRCHSearchBar: View {
+//    @Binding var text: String
+//    public var placeholder: String
+//    public var backgroundColor: Color
+//    public var cornerRadius: CGFloat
+//    public var iconColor: Color
+//    public var textColor: Color
+//    public var font: Font
+//    public var padding: EdgeInsets
+//    public var placeholderBackgroundColor: Color
+//    public var onSearch: (() -> Void)?
+//
+//    @FocusState private var isFocused: Bool
+//
+//    public init(
+//        text: Binding<String>,
+//        placeholder: String = "Search",
+//        backgroundColor: Color = Color(.systemGray6),
+//        cornerRadius: CGFloat = 8,
+//        iconColor: Color = .gray,
+//        textColor: Color = .primary,
+//        font: Font = .body,
+//        padding: EdgeInsets = EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8),
+//        placeholderBackgroundColor: Color = Color.clear,
+//        onSearch: (() -> Void)? = nil
+//    ) {
+//        _text = text
+//        self.placeholder = placeholder
+//        self.backgroundColor = backgroundColor
+//        self.cornerRadius = cornerRadius
+//        self.iconColor = iconColor
+//        self.textColor = textColor
+//        self.font = font
+//        self.padding = padding
+//        self.placeholderBackgroundColor = placeholderBackgroundColor
+//        self.onSearch = onSearch
+//    }
+//
+//    public var body: some View {
+//        HStack {
+//            Image(systemName: "magnifyingglass")
+//                .foregroundColor(iconColor)
+//
+//            ZStack(alignment: .leading) {
+//                if text.isEmpty {
+//                    Text(placeholder)
+//                        .foregroundColor(textColor.opacity(0.5))
+//                        .font(font)
+//                        .padding(padding)
+//                        .background(placeholderBackgroundColor)
+//                        .cornerRadius(cornerRadius)
+//                }
+//
+//                TextField("", text: $text)
+//                    .focused($isFocused)
+//                    .foregroundColor(textColor)
+//                    .font(font)
+//                    .padding(padding)
+//                    .background(backgroundColor)
+//                    .cornerRadius(cornerRadius)
+//                    .submitLabel(.search)
+//                    .onSubmit {
+//                        handleSearchSubmit()
+//                    }
+//            }
+//        }
+//        .padding(.horizontal)
+//    }
+//
+//    private func handleSearchSubmit() {
+//        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+//        guard !trimmed.isEmpty else { return }
+//
+//        var recent = UserDefaults.standard.stringArray(forKey: "recent_searches") ?? []
+//        if !recent.contains(where: { $0.caseInsensitiveCompare(trimmed) == .orderedSame }) {
+//            recent.insert(trimmed, at: 0)
+//            recent = Array(recent.prefix(10))
+//            UserDefaults.standard.set(recent, forKey: "recent_searches")
+//        }
+//
+//        onSearch?()
+//    }
+// }
+
 public struct LDSRCHSearchBar: View {
     @Binding var text: String
+    @State private var showHistory: Bool = false
+    public var onSearch: (() -> Void)?
+
     public var placeholder: String
     public var backgroundColor: Color
     public var cornerRadius: CGFloat
@@ -18,7 +105,6 @@ public struct LDSRCHSearchBar: View {
     public var font: Font
     public var padding: EdgeInsets
     public var placeholderBackgroundColor: Color
-    public var onSearch: (() -> Void)?
 
     @FocusState private var isFocused: Bool
 
@@ -46,94 +132,27 @@ public struct LDSRCHSearchBar: View {
         self.onSearch = onSearch
     }
 
-    //    public var body: some View {
-    //        HStack {
-    //            Image(systemName: "magnifyingglass")
-    //                .foregroundColor(iconColor)
-    //
-    //            ZStack(alignment: .leading) {
-    //                if text.isEmpty {
-    //                    Text(placeholder)
-    //                        .foregroundColor(textColor.opacity(0.5))
-    //                        .font(font)
-    //                        .padding(padding)
-    //                        .background(placeholderBackgroundColor)
-    //                        .cornerRadius(cornerRadius)
-    //                }
-    //
-    //                TextField("", text: $text)
-    //                    .focused($isFocused)
-    //                    .foregroundColor(textColor)
-    //                    .font(font)
-    //                    .padding(padding)
-    //                    .background(backgroundColor)
-    //                    .cornerRadius(cornerRadius)
-    //                    .submitLabel(.search)
-    //                    .onSubmit {
-    //                        onSearch?()
-    //                    }
-    //            }
-    //        }
-    //        .padding(.horizontal)
-    //    }
-
-//    public var body: some View {
-//        HStack {
-//            Image(systemName: "magnifyingglass")
-//                .foregroundColor(iconColor)
-//
-//            ZStack(alignment: .leading) {
-//                if text.isEmpty {
-//                    Text(placeholder)
-//                        .foregroundColor(textColor.opacity(0.5))
-//                        .font(font)
-//                        .padding(padding)
-//                        .background(placeholderBackgroundColor)
-//                        .cornerRadius(cornerRadius)
-//                }
-//
-//                TextField("", text: $text)
-//                    .focused($isFocused)
-//                    .foregroundColor(textColor)
-//                    .font(font)
-//                    .padding(padding)
-//                    .background(backgroundColor)
-//                    .cornerRadius(cornerRadius)
-//                    .submitLabel(.search)
-//                    .onSubmit {
-//                        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-//                        guard !trimmed.isEmpty else { return }
-//
-//                        var recent = UserDefaults.standard.stringArray(forKey: "recent_searches") ?? []
-//                        if !recent.contains(where: { $0.caseInsensitiveCompare(trimmed) == .orderedSame }) {
-//                            recent.insert(trimmed, at: 0)
-//                            recent = Array(recent.prefix(10))
-//                            UserDefaults.standard.set(recent, forKey: "recent_searches")
-//                        }
-//
-//                        onSearch?()
-//                    }
-//            }
-//        }
-//        .padding(.horizontal)
-//    }
-
     public var body: some View {
-        HStack {
-            Image(systemName: "magnifyingglass")
-                .foregroundColor(iconColor)
+        VStack(spacing: 8) {
+            HStack {
+                Image(systemName: "magnifyingglass")
+                    .foregroundColor(iconColor)
 
-            ZStack(alignment: .leading) {
-                if text.isEmpty {
-                    Text(placeholder)
-                        .foregroundColor(textColor.opacity(0.5))
-                        .font(font)
-                        .padding(padding)
-                        .background(placeholderBackgroundColor)
-                        .cornerRadius(cornerRadius)
-                }
+                ZStack(alignment: .leading) {
+                    if text.isEmpty {
+                        Text(placeholder)
+                            .foregroundColor(textColor.opacity(0.5))
+                            .font(font)
+                            .padding(padding)
+                            .background(placeholderBackgroundColor)
+                            .cornerRadius(cornerRadius)
+                    }
 
-                TextField("", text: $text)
+                    TextField("", text: $text, onEditingChanged: { editing in
+                        if editing {
+                            showHistory = true
+                        }
+                    })
                     .focused($isFocused)
                     .foregroundColor(textColor)
                     .font(font)
@@ -144,9 +163,22 @@ public struct LDSRCHSearchBar: View {
                     .onSubmit {
                         handleSearchSubmit()
                     }
+                }
+            }
+            .padding(.horizontal)
+
+            if showHistory {
+                LDSRCHRecentSearchList(
+                    searchText: $text,
+                    onSelect: { selected in
+                        text = selected
+                        handleSearchSubmit()
+                    }, onSubmit: {
+                        handleSearchSubmit()
+                    }
+                )
             }
         }
-        .padding(.horizontal)
     }
 
     private func handleSearchSubmit() {
@@ -160,6 +192,7 @@ public struct LDSRCHSearchBar: View {
             UserDefaults.standard.set(recent, forKey: "recent_searches")
         }
 
+        showHistory = false
         onSearch?()
     }
 }
@@ -390,10 +423,113 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
 //    }
 // }
 
+// public struct LDSRCHRecentSearchList: View {
+//    private let storageKey: String
+//    private let maxStoredKeys: Int
+//    public var onSelect: (String) -> Void
+//    public var showClearButton: Bool
+//    public var font: Font
+//    public var headerColor: Color
+//    public var textColor: Color
+//    public var clearButtonColor: Color
+//    public var itemDeleteIcon: String
+//    public var itemDeleteTint: Color
+//
+//    @State private var recentSearches: [String] = []
+//
+//    public init(
+//        storageKey: String = "recent_searches",
+//        maxStoredKeys: Int = 10,
+//        showClearButton: Bool = true,
+//        font: Font = .body,
+//        headerColor: Color = .primary,
+//        textColor: Color = .primary,
+//        clearButtonColor: Color = .red,
+//        itemDeleteIcon: String = "xmark.circle.fill",
+//        itemDeleteTint: Color = .red,
+//        onSelect: @escaping (String) -> Void
+//    ) {
+//        self.storageKey = storageKey
+//        self.maxStoredKeys = maxStoredKeys
+//        self.showClearButton = showClearButton
+//        self.font = font
+//        self.headerColor = headerColor
+//        self.textColor = textColor
+//        self.clearButtonColor = clearButtonColor
+//        self.itemDeleteIcon = itemDeleteIcon
+//        self.itemDeleteTint = itemDeleteTint
+//        self.onSelect = onSelect
+//    }
+//
+//    public var body: some View {
+//        List {
+//            Section(header: Text("Recent Searches").foregroundColor(headerColor)) {
+//                ForEach(recentSearches, id: \.self) { term in
+//                    HStack {
+//                        Button(action: {
+//                            onSelect(term)
+//                        }) {
+//                            Text(term)
+//                                .font(font)
+//                                .foregroundColor(textColor)
+//                        }
+//
+//                        Spacer()
+//
+//                        Button(action: {
+//                            delete(term: term)
+//                        }) {
+//                            Image(systemName: itemDeleteIcon)
+//                                .foregroundColor(itemDeleteTint)
+//                        }
+//                        .buttonStyle(BorderlessButtonStyle())
+//                    }
+//                }
+//
+//                if showClearButton && !recentSearches.isEmpty {
+//                    if #available(iOS 15.0, *) {
+//                        Button("Clear All", role: .destructive) {
+//                            clearAll()
+//                        }
+//                        .foregroundColor(clearButtonColor)
+//                    } else {
+//                        Button("Clear All") {
+//                            clearAll()
+//                        }
+//                        .foregroundColor(clearButtonColor)
+//                    }
+//                }
+//            }
+//        }
+//        .onAppear(perform: load)
+//    }
+//
+//    private func load() {
+//        recentSearches = UserDefaults.standard.stringArray(forKey: storageKey) ?? []
+//        recentSearches = Array(recentSearches.prefix(maxStoredKeys))
+//    }
+//
+//    private func delete(term: String) {
+//        recentSearches.removeAll { $0 == term }
+//        recentSearches = Array(recentSearches.prefix(maxStoredKeys))
+//        UserDefaults.standard.setValue(recentSearches, forKey: storageKey)
+//    }
+//
+//    private func clearAll() {
+//        UserDefaults.standard.removeObject(forKey: storageKey)
+//        recentSearches = []
+//    }
+// }
+
 public struct LDSRCHRecentSearchList: View {
+    @Binding var searchText: String
+    public var onSubmit: () -> Void
+    public var onSelect: (String) -> Void
+
+    @State private var recentSearches: [String] = []
+
     private let storageKey: String
     private let maxStoredKeys: Int
-    public var onSelect: (String) -> Void
     public var showClearButton: Bool
     public var font: Font
     public var headerColor: Color
@@ -402,9 +538,8 @@ public struct LDSRCHRecentSearchList: View {
     public var itemDeleteIcon: String
     public var itemDeleteTint: Color
 
-    @State private var recentSearches: [String] = []
-
     public init(
+        searchText: Binding<String>,
         storageKey: String = "recent_searches",
         maxStoredKeys: Int = 10,
         showClearButton: Bool = true,
@@ -414,7 +549,8 @@ public struct LDSRCHRecentSearchList: View {
         clearButtonColor: Color = .red,
         itemDeleteIcon: String = "xmark.circle.fill",
         itemDeleteTint: Color = .red,
-        onSelect: @escaping (String) -> Void
+        onSelect: @escaping (String) -> Void,
+        onSubmit: @escaping () -> Void
     ) {
         self.storageKey = storageKey
         self.maxStoredKeys = maxStoredKeys
@@ -426,44 +562,28 @@ public struct LDSRCHRecentSearchList: View {
         self.itemDeleteIcon = itemDeleteIcon
         self.itemDeleteTint = itemDeleteTint
         self.onSelect = onSelect
+        self.onSubmit = onSubmit
+        _searchText = searchText
     }
 
     public var body: some View {
         List {
-            Section(header: Text("Recent Searches").foregroundColor(headerColor)) {
+            Section(header: Text("Recent Searches")) {
                 ForEach(recentSearches, id: \.self) { term in
-                    HStack {
-                        Button(action: {
-                            onSelect(term)
-                        }) {
+                    Button(action: {
+                        onSelect(term)
+                    }) {
+                        HStack {
                             Text(term)
-                                .font(font)
-                                .foregroundColor(textColor)
+                            Spacer()
+                            Image(systemName: "arrow.up.left")
                         }
-
-                        Spacer()
-
-                        Button(action: {
-                            delete(term: term)
-                        }) {
-                            Image(systemName: itemDeleteIcon)
-                                .foregroundColor(itemDeleteTint)
-                        }
-                        .buttonStyle(BorderlessButtonStyle())
                     }
                 }
 
-                if showClearButton && !recentSearches.isEmpty {
-                    if #available(iOS 15.0, *) {
-                        Button("Clear All", role: .destructive) {
-                            clearAll()
-                        }
-                        .foregroundColor(clearButtonColor)
-                    } else {
-                        Button("Clear All") {
-                            clearAll()
-                        }
-                        .foregroundColor(clearButtonColor)
+                if !recentSearches.isEmpty {
+                    Button("Clear All", role: .destructive) {
+                        clearAll()
                     }
                 }
             }
@@ -472,18 +592,11 @@ public struct LDSRCHRecentSearchList: View {
     }
 
     private func load() {
-        recentSearches = UserDefaults.standard.stringArray(forKey: storageKey) ?? []
-        recentSearches = Array(recentSearches.prefix(maxStoredKeys))
-    }
-
-    private func delete(term: String) {
-        recentSearches.removeAll { $0 == term }
-        recentSearches = Array(recentSearches.prefix(maxStoredKeys))
-        UserDefaults.standard.setValue(recentSearches, forKey: storageKey)
+        recentSearches = UserDefaults.standard.stringArray(forKey: "recent_searches") ?? []
     }
 
     private func clearAll() {
-        UserDefaults.standard.removeObject(forKey: storageKey)
+        UserDefaults.standard.removeObject(forKey: "recent_searches")
         recentSearches = []
     }
 }
