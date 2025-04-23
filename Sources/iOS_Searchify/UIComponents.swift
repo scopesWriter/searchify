@@ -269,7 +269,7 @@ public struct LDSRCHSortMenu: View {
 
     public var body: some View {
         Menu {
-            ForEach(options.indices, id: \..self) { index in
+            ForEach(options.indices, id: \.self) { index in
                 Button(action: {
                     selectedIndex = index
                 }) {
