@@ -327,6 +327,7 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
                 }
             }
         }
+        .background(Color.white)
     }
 }
 
