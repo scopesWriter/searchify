@@ -23,12 +23,23 @@ final class DemoSearchViewModel: ObservableObject {
     @Published var recentSearches: [String] = []
     @Published var isShowingRecentSearches: Bool = false
     @Published var route: Route?
+    @Published var selectedCategory: String? = nil
     
     private(set) var sortOptions: [(String, LDSRCHSortingOption)] = []
     private var engine: LDSRCHEngine<Product>
     
     private let recentSearchKey = "recent_searches"
     public var maxRecentSearches: Int = 10
+    let categories: [String] = [
+        "All",
+        "Food",
+        "Tech",
+        "Thriller",
+        "Cult",
+        "Company",
+        "Liquid",
+        "Meat",
+    ]
     
     init(maxRecentSearches: Int = 10) {
         self.maxRecentSearches = maxRecentSearches
@@ -75,9 +86,30 @@ final class DemoSearchViewModel: ObservableObject {
         loadRecentSearches()
     }
     
+    func applyFilters() {
+        var activeFilters: Set<LDSRCHFilter> = []
+        
+        if let selectedCategory = selectedCategory, selectedCategory != "All" {
+            activeFilters.insert(.init(key: "category", value: selectedCategory))
+        }
+        
+        engine.reset() // Start from original data
+        if !activeFilters.isEmpty {
+            engine.filter(using: activeFilters)
+        }
+        
+        // Apply sort if any
+        if let index = selectedSortIndex {
+            engine.sort(by: sortOptions[index].1)
+        }
+        
+        results = engine.results
+    }
+    
     func resetFilters() {
         query = ""
         selectedSortIndex = nil
+        selectedCategory = nil
         engine.reset()
         results = engine.results
     }
@@ -93,6 +125,7 @@ final class DemoSearchViewModel: ObservableObject {
             return
         }
         engine.sort(by: sortOptions[selectedIndex].1)
+        engine.filter(using: [.init(key: "", value: "")])
         results = engine.results
     }
     

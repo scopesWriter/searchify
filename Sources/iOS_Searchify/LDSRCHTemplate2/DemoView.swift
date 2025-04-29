@@ -9,16 +9,23 @@ import SwiftUI
 
 @available(iOS 16.0, *)
 struct DemoView: View {
+    // MARK: - Properties
+    
     @ObservedObject var viewModel = DemoSearchViewModel()
     @State private var navigationPath = NavigationPath()
-
+    
+    // MARK: - Layout Components
+    
     var body: some View {
         NavigationStack(path: $navigationPath) {
             VStack(alignment: .leading, spacing: 16) {
+                // MARK: - Search Bar
+                
                 HomeView(viewModel: viewModel, searchText: $viewModel.query)
                     .frame(height: 60)
-
-                // Filter Chips
+                
+                // MARK: - Filter Chips
+                
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(Array(viewModel.sortOptions.enumerated()), id: \.offset) { index, option in
@@ -40,21 +47,40 @@ struct DemoView: View {
                                     viewModel.selectedSortIndex = index
                                     viewModel.applySelectedSort()
                                 }
+                                viewModel.applyFilters()
                             }
                         }
                     }
                     .padding(.horizontal)
                 }
-
-                // Divider
+                
+                // Category Filter Chips
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(viewModel.categories, id: \.self) { category in
+                            LDSRCHFilterChip(
+                                label: category,
+                                isSelected: viewModel.selectedCategory == category || (category == "All" && viewModel.selectedCategory == nil)
+                            ) {
+                                viewModel.selectedCategory = (category == "All" ? nil : category)
+                                viewModel.applyFilters()
+                            }
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+                
+                // MARK: - Divider
+                
                 Rectangle()
                     .fill(Color.gray.opacity(0.5))
                     .frame(height: 1) // L  ine thickness
                     .padding(.vertical, 4) // Space above and below the line
-
-                // Search Results
+                
+                // MARK: - Search Results
+                
                 LDSRCHResultList(results: viewModel.results)
-
+                
                 Spacer()
             }
             .navigationTitle("Search Demo")
@@ -66,7 +92,7 @@ public struct HomeView: View {
     @ObservedObject var viewModel: DemoSearchViewModel
     @Binding var searchText: String
     @State private var navigateToSearch = false
-
+    
     public var body: some View {
         NavigationView {
             VStack {
@@ -83,7 +109,7 @@ public struct HomeView: View {
                             .foregroundColor(.primary)
                             .padding(.horizontal, 8)
                     }
-
+                    
                     // Search Field (Fake until clicked)
                     Text(searchText.isEmpty ? "Search something..." : searchText)
                         .foregroundColor(searchText.isEmpty ? .gray : .primary)
@@ -99,7 +125,7 @@ public struct HomeView: View {
                         .onTapGesture {
                             navigateToSearch = true
                         }
-
+                    
                     // Search Button
                     Button(action: {
                         navigateToSearch = true
@@ -110,7 +136,7 @@ public struct HomeView: View {
                     }
                 }
                 .padding()
-
+                
                 NavigationLink(
                     destination: LDSRCHSearchView(
                         searchText: $searchText,
