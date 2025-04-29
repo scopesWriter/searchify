@@ -1,0 +1,139 @@
+//
+//  File.swift
+//  iOS_Searchify
+//
+//  Created by Bishoy Badie on 29/04/2025.
+//
+
+import SwiftUI
+
+@available(iOS 16.0, *)
+struct DemoView: View {
+    @ObservedObject var viewModel = DemoSearchViewModel()
+    @State private var navigationPath = NavigationPath()
+
+    var body: some View {
+        NavigationStack(path: $navigationPath) {
+            VStack(alignment: .leading, spacing: 16) {
+                HomeView(viewModel: viewModel, searchText: $viewModel.query)
+                    .frame(height: 60)
+
+                // Filter Chips
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(Array(viewModel.sortOptions.enumerated()), id: \.offset) { index, option in
+                            LDSRCHFilterChip(
+                                label: option.0,
+                                isSelected: viewModel.selectedSortIndex == index,
+                                selectedColor: .blue,
+                                unselectedColor: .gray.opacity(0.2),
+                                selectedTextColor: .white,
+                                unselectedTextColor: .primary,
+                                font: .subheadline
+                            ) {
+                                if viewModel.selectedSortIndex == index {
+                                    // If already selected → de-select
+                                    viewModel.selectedSortIndex = nil
+                                    viewModel.resetToDefault()
+                                } else {
+                                    // If different chip → select it
+                                    viewModel.selectedSortIndex = index
+                                    viewModel.applySelectedSort()
+                                }
+                            }
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+
+                // Divider
+                Rectangle()
+                    .fill(Color.gray.opacity(0.5))
+                    .frame(height: 1) // L  ine thickness
+                    .padding(.vertical, 4) // Space above and below the line
+
+                // Search Results
+                LDSRCHResultList(results: viewModel.results)
+
+                Spacer()
+            }
+            .navigationTitle("Search Demo")
+        }
+    }
+}
+
+public struct HomeView: View {
+    @ObservedObject var viewModel: DemoSearchViewModel
+    @Binding var searchText: String
+    @State private var navigateToSearch = false
+
+    public var body: some View {
+        NavigationView {
+            VStack {
+                HStack(spacing: 8) {
+                    // Three Dots Button - Converted into Menu
+                    Menu {
+                        Button(role: .destructive, action: {
+                            viewModel.resetFilters()
+                        }) {
+                            Label("Reset All", systemImage: "line.3.horizontal.decrease.circle")
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis")
+                            .foregroundColor(.primary)
+                            .padding(.horizontal, 8)
+                    }
+
+                    // Search Field (Fake until clicked)
+                    Text(searchText.isEmpty ? "Search something..." : searchText)
+                        .foregroundColor(searchText.isEmpty ? .gray : .primary)
+                        .font(.body)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .frame(height: 40)
+                        .padding(.horizontal, 8)
+                        .background(
+                            Color(.systemGray6)
+                                .cornerRadius(8)
+                                .shadow(color: Color.black.opacity(0.1), radius: 4, x: 0, y: 2)
+                        )
+                        .onTapGesture {
+                            navigateToSearch = true
+                        }
+
+                    // Search Button
+                    Button(action: {
+                        navigateToSearch = true
+                    }) {
+                        Image(systemName: "magnifyingglass")
+                            .foregroundColor(.primary)
+                            .frame(width: 40, height: 40)
+                    }
+                }
+                .padding()
+
+                NavigationLink(
+                    destination: LDSRCHSearchView(
+                        searchText: $searchText,
+                        onSearchSubmit: { term in
+                            searchText = term
+                            navigateToSearch = false
+                            viewModel.query = term
+                            viewModel.performSearch()
+                        },
+                        searchBarPlaceholder: "Search something...",
+                        searchBarBackgroundColor: .gray,
+                        searchBarTextColor: .black,
+                        searchBarPlaceholderBackgroundColor: .indigo,
+                        recentListHeaderColor: .red,
+                        recentListTextColor: .brown,
+                        recentListItemDeleteTint: .yellow
+                    ),
+                    isActive: $navigateToSearch
+                ) {
+                    EmptyView()
+                }
+                .hidden()
+            }
+        }
+    }
+}
