@@ -74,7 +74,7 @@ struct DemoView: View {
                 
                 Rectangle()
                     .fill(Color.gray.opacity(0.5))
-                    .frame(height: 1) // L  ine thickness
+                    .frame(height: 1) // Line thickness
                     .padding(.vertical, 4) // Space above and below the line
                 
                 // MARK: - Search Results
