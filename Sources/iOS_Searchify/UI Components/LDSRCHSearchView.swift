@@ -92,46 +92,41 @@ public struct LDSRCHSearchView: View {
     // MARK: - Body
 
     public var body: some View {
-        ZStack {
-            // Background to detect taps and dismiss keyboard
-            Color.clear
-                .contentShape(Rectangle())
-                .onTapGesture {
-                    isSearchFocused = false
+        VStack {
+            LDSRCHSearchBar(
+                text: $searchText,
+                placeholder: searchBarPlaceholder,
+                backgroundColor: searchBarBackgroundColor,
+                cornerRadius: searchBarCornerRadius,
+                iconColor: searchBarIconColor,
+                textColor: searchBarTextColor,
+                font: searchBarFont,
+                padding: searchBarPadding,
+                placeholderBackgroundColor: searchBarPlaceholderBackgroundColor,
+                onSearch: {
+                    onSearchSubmit(searchText)
                 }
+            )
+            .focused($isSearchFocused)
 
-            VStack {
-                LDSRCHSearchBar(
-                    text: $searchText,
-                    placeholder: searchBarPlaceholder,
-                    backgroundColor: searchBarBackgroundColor,
-                    cornerRadius: searchBarCornerRadius,
-                    iconColor: searchBarIconColor,
-                    textColor: searchBarTextColor,
-                    font: searchBarFont,
-                    padding: searchBarPadding,
-                    placeholderBackgroundColor: searchBarPlaceholderBackgroundColor,
-                    onSearch: {
-                        onSearchSubmit(searchText)
-                    }
-                )
-                .focused($isSearchFocused)
-
-                LDSRCHRecentSearchList(
-                    maxStoredKeys: recentListMaxKeys,
-                    showClearButton: recentListShowClearButton,
-                    font: recentListFont,
-                    headerColor: recentListHeaderColor,
-                    textColor: recentListTextColor,
-                    clearButtonColor: recentListClearButtonColor,
-                    itemDeleteIcon: recentListItemDeleteIcon,
-                    itemDeleteTint: recentListItemDeleteTint,
-                    onSelect: { term in
-                        searchText = term
-                        onSearchSubmit(term)
-                    }
-                )
-            }
+            LDSRCHRecentSearchList(
+                maxStoredKeys: recentListMaxKeys,
+                showClearButton: recentListShowClearButton,
+                font: recentListFont,
+                headerColor: recentListHeaderColor,
+                textColor: recentListTextColor,
+                clearButtonColor: recentListClearButtonColor,
+                itemDeleteIcon: recentListItemDeleteIcon,
+                itemDeleteTint: recentListItemDeleteTint,
+                onSelect: { term in
+                    searchText = term
+                    onSearchSubmit(term)
+                }
+            )
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            isSearchFocused = false
         }
         .onAppear {
             isSearchFocused = true
