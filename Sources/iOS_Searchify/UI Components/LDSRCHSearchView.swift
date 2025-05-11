@@ -92,37 +92,45 @@ public struct LDSRCHSearchView: View {
     // MARK: - Body
     
     public var body: some View {
-        VStack {
-            LDSRCHSearchBar(
-                text: $searchText,
-                placeholder: searchBarPlaceholder,
-                backgroundColor: searchBarBackgroundColor,
-                cornerRadius: searchBarCornerRadius,
-                iconColor: searchBarIconColor,
-                textColor: searchBarTextColor,
-                font: searchBarFont,
-                padding: searchBarPadding,
-                placeholderBackgroundColor: searchBarPlaceholderBackgroundColor,
-                onSearch: {
-                    onSearchSubmit(searchText)
+        ZStack {
+            Color.clear
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    isSearchFocused = false
                 }
-            )
-            .focused($isSearchFocused)
-            
-            LDSRCHRecentSearchList(
-                maxStoredKeys: recentListMaxKeys,
-                showClearButton: recentListShowClearButton,
-                font: recentListFont,
-                headerColor: recentListHeaderColor,
-                textColor: recentListTextColor,
-                clearButtonColor: recentListClearButtonColor,
-                itemDeleteIcon: recentListItemDeleteIcon,
-                itemDeleteTint: recentListItemDeleteTint,
-                onSelect: { term in
-                    searchText = term
-                    onSearchSubmit(term)
-                }
-            )
+
+            VStack {
+                LDSRCHSearchBar(
+                    text: $searchText,
+                    placeholder: searchBarPlaceholder,
+                    backgroundColor: searchBarBackgroundColor,
+                    cornerRadius: searchBarCornerRadius,
+                    iconColor: searchBarIconColor,
+                    textColor: searchBarTextColor,
+                    font: searchBarFont,
+                    padding: searchBarPadding,
+                    placeholderBackgroundColor: searchBarPlaceholderBackgroundColor,
+                    onSearch: {
+                        onSearchSubmit(searchText)
+                    }
+                )
+                .focused($isSearchFocused)
+                
+                LDSRCHRecentSearchList(
+                    maxStoredKeys: recentListMaxKeys,
+                    showClearButton: recentListShowClearButton,
+                    font: recentListFont,
+                    headerColor: recentListHeaderColor,
+                    textColor: recentListTextColor,
+                    clearButtonColor: recentListClearButtonColor,
+                    itemDeleteIcon: recentListItemDeleteIcon,
+                    itemDeleteTint: recentListItemDeleteTint,
+                    onSelect: { term in
+                        searchText = term
+                        onSearchSubmit(term)
+                    }
+                )
+            }
         }
         .onAppear {
             isSearchFocused = true
