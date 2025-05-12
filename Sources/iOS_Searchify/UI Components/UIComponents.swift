@@ -303,19 +303,22 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
     public var subtitleFont: Font
     public var subtitleColor: Color
     public var rowSpacing: CGFloat
+    public var listBackground: Color?
 
     public init(
         results: [Result],
         titleFont: Font = .headline,
         subtitleFont: Font = .subheadline,
         subtitleColor: Color = .gray,
-        rowSpacing: CGFloat = 8
+        rowSpacing: CGFloat = 8,
+        listBackground: Color? = nil
     ) {
         self.results = results
         self.titleFont = titleFont
         self.subtitleFont = subtitleFont
         self.subtitleColor = subtitleColor
         self.rowSpacing = rowSpacing
+        self.listBackground = listBackground
     }
 
     public var body: some View {
@@ -327,7 +330,7 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
                 }
             }
         }
-        .background(Color.white)
+        .background(listBackground ?? Color.white)
     }
 }
 
