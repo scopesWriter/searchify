@@ -206,6 +206,7 @@ public struct LDSRCHFilterChip: View {
     public var selectedTextColor: Color
     public var unselectedTextColor: Color
     public var font: Font
+    public var icon: Image?
 
     public init(
         label: String,
@@ -215,6 +216,7 @@ public struct LDSRCHFilterChip: View {
         selectedTextColor: Color = .white,
         unselectedTextColor: Color = .primary,
         font: Font = .body,
+        icon: Image? = nil,
         action: @escaping () -> Void
     ) {
         self.label = label
@@ -224,18 +226,27 @@ public struct LDSRCHFilterChip: View {
         self.selectedTextColor = selectedTextColor
         self.unselectedTextColor = unselectedTextColor
         self.font = font
+        self.icon = icon
         self.action = action
     }
 
     public var body: some View {
         Button(action: action) {
-            Text(label)
-                .font(font)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-                .background(isSelected ? selectedColor : unselectedColor)
-                .foregroundColor(isSelected ? selectedTextColor : unselectedTextColor)
-                .cornerRadius(16)
+            HStack(spacing: 4) {
+                if let icon = icon {
+                    icon
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 16, height: 16)
+                }
+                Text(label)
+                    .font(font)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(isSelected ? selectedColor : unselectedColor)
+            .foregroundColor(isSelected ? selectedTextColor : unselectedTextColor)
+            .cornerRadius(16)
         }
     }
 }
