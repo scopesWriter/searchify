@@ -207,6 +207,7 @@ public struct LDSRCHFilterChip: View {
     public var unselectedTextColor: Color
     public var font: Font
     public var icon: Image?
+    public var showCheckmark: Bool
 
     public init(
         label: String,
@@ -217,6 +218,7 @@ public struct LDSRCHFilterChip: View {
         unselectedTextColor: Color = .primary,
         font: Font = .body,
         icon: Image? = nil,
+        showCheckmark: Bool = true,
         action: @escaping () -> Void
     ) {
         self.label = label
@@ -227,6 +229,7 @@ public struct LDSRCHFilterChip: View {
         self.unselectedTextColor = unselectedTextColor
         self.font = font
         self.icon = icon
+        self.showCheckmark = showCheckmark
         self.action = action
     }
 
@@ -238,6 +241,11 @@ public struct LDSRCHFilterChip: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 16, height: 16)
+                } else if showCheckmark && isSelected {
+                    Image(systemName: "checkmark")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 12, height: 12)
                 }
                 Text(label)
                     .font(font)
