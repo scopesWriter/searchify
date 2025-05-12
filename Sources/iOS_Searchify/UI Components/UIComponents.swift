@@ -316,6 +316,7 @@ public struct LDSRCHSortMenu: View {
     }
 }
 
+@available(iOS 16.0, *)
 public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
     public let results: [Result]
     public var titleFont: Font
@@ -349,6 +350,7 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
                 }
             }
         }
+        .scrollContentBackground(.hidden) // Hides default background
         .background(listBackground ?? Color.white)
     }
 }
