@@ -267,6 +267,8 @@ public struct LDSRCHSortMenu: View {
     public var backgroundColor: Color
     public var textColor: Color
     public var cornerRadius: CGFloat
+    /// Optional icon to display before the menu label
+    public var menuIcon: Image?
 
     public init(
         selectedIndex: Binding<Int>,
@@ -275,7 +277,8 @@ public struct LDSRCHSortMenu: View {
         font: Font = .body,
         backgroundColor: Color = Color(.systemGray5),
         textColor: Color = .primary,
-        cornerRadius: CGFloat = 8
+        cornerRadius: CGFloat = 8,
+        menuIcon: Image? = nil
     ) {
         _selectedIndex = selectedIndex
         self.options = options
@@ -284,6 +287,7 @@ public struct LDSRCHSortMenu: View {
         self.backgroundColor = backgroundColor
         self.textColor = textColor
         self.cornerRadius = cornerRadius
+        self.menuIcon = menuIcon
     }
 
     public var body: some View {
@@ -302,6 +306,13 @@ public struct LDSRCHSortMenu: View {
             }
         } label: {
             HStack {
+                if let menuIcon = menuIcon {
+                    menuIcon
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 16, height: 16)
+                        .padding(.trailing, 4)
+                }
                 Text("\(label): \(options[selectedIndex])")
                     .font(font)
                     .foregroundColor(textColor)
