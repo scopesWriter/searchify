@@ -313,7 +313,7 @@ public struct LDSRCHSortMenu: View {
                         .frame(width: 16, height: 16)
                         .padding(.trailing, 4)
                 }
-                Text("\(label): \(options[selectedIndex])")
+                Text(options[selectedIndex])
                     .font(font)
                     .foregroundColor(textColor)
                 Image(systemName: "chevron.down")
