@@ -93,21 +93,33 @@ public struct LDSRCHSearchView: View {
 
     public var body: some View {
         VStack {
-            LDSRCHSearchBar(
-                text: $searchText,
-                placeholder: searchBarPlaceholder,
-                backgroundColor: searchBarBackgroundColor,
-                cornerRadius: searchBarCornerRadius,
-                iconColor: searchBarIconColor,
-                textColor: searchBarTextColor,
-                font: searchBarFont,
-                padding: searchBarPadding,
-                placeholderBackgroundColor: searchBarPlaceholderBackgroundColor,
-                onSearch: {
-                    onSearchSubmit(searchText)
+            ZStack(alignment: .trailing) {
+                LDSRCHSearchBar(
+                    text: $searchText,
+                    placeholder: searchBarPlaceholder,
+                    backgroundColor: searchBarBackgroundColor,
+                    cornerRadius: searchBarCornerRadius,
+                    iconColor: searchBarIconColor,
+                    textColor: searchBarTextColor,
+                    font: searchBarFont,
+                    padding: searchBarPadding,
+                    placeholderBackgroundColor: searchBarPlaceholderBackgroundColor,
+                    onSearch: {
+                        onSearchSubmit(searchText)
+                    }
+                )
+                .focused($isSearchFocused)
+
+                if !searchText.isEmpty {
+                    Button(action: {
+                        searchText = ""
+                    }) {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundColor(.gray)
+                            .padding(.trailing, 16)
+                    }
                 }
-            )
-            .focused($isSearchFocused)
+            }
 
             LDSRCHRecentSearchList(
                 maxStoredKeys: recentListMaxKeys,
