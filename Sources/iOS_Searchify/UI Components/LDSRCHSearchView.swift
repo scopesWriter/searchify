@@ -116,7 +116,7 @@ public struct LDSRCHSearchView: View {
                     }) {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundColor(.gray)
-                            .padding(.trailing, 12)
+                            .padding(.trailing, 16)
                             .padding(.top, 4)
                     }
                 }
