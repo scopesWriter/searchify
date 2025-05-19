@@ -303,6 +303,7 @@ public struct LDSRCHSortMenu: View {
                 }) {
                     HStack {
                         Text(options[index])
+                            .font(.body) // Explicitly set
                             .dynamicTypeSize(.xSmall ... .large)
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
@@ -313,6 +314,7 @@ public struct LDSRCHSortMenu: View {
                                 .minimumScaleFactor(0.7)
                         }
                     }
+                    .dynamicTypeSize(.xSmall ... .large)
                 }
                 .dynamicTypeSize(.xSmall ... .large)
             }
