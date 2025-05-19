@@ -59,6 +59,7 @@ public struct LDSRCHSearchBar: View {
                         .padding(padding)
                         .background(placeholderBackgroundColor)
                         .cornerRadius(cornerRadius)
+                        .dynamicTypeSize(.xSmall ... .accessibility1)
                 }
 
                 TextField("", text: $text)
@@ -72,6 +73,7 @@ public struct LDSRCHSearchBar: View {
                     .onSubmit {
                         handleSearchSubmit()
                     }
+                    .dynamicTypeSize(.xSmall ... .accessibility1)
             }
         }
         .padding(.horizontal)
@@ -241,14 +243,17 @@ public struct LDSRCHFilterChip: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 16, height: 16)
+                        .dynamicTypeSize(.xSmall ... .accessibility1)
                 } else if showCheckmark && isSelected {
                     Image(systemName: "checkmark")
                         .resizable()
                         .scaledToFit()
                         .frame(width: 12, height: 12)
+                        .dynamicTypeSize(.xSmall ... .accessibility1)
                 }
                 Text(label)
                     .font(font)
+                    .dynamicTypeSize(.xSmall ... .accessibility1)
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
@@ -298,6 +303,7 @@ public struct LDSRCHSortMenu: View {
                 }) {
                     HStack {
                         Text(options[index])
+                            .dynamicTypeSize(.xSmall ... .accessibility1)
                         if selectedIndex == index {
                             Image(systemName: "checkmark")
                         }
@@ -312,18 +318,22 @@ public struct LDSRCHSortMenu: View {
                         .scaledToFit()
                         .frame(width: 16, height: 16)
                         .padding(.trailing, 4)
+                        .dynamicTypeSize(.xSmall ... .accessibility1)
                 }
                 Text(options[selectedIndex])
                     .font(font)
                     .foregroundColor(textColor)
+                    .dynamicTypeSize(.xSmall ... .accessibility1)
                 Image(systemName: "chevron.down")
                     .foregroundColor(textColor)
+                    .dynamicTypeSize(.xSmall ... .accessibility1)
             }
             .padding(.horizontal)
             .padding(.vertical, 6)
             .background(backgroundColor)
             .cornerRadius(cornerRadius)
         }
+        .dynamicTypeSize(.xSmall ... .accessibility1)
     }
 }
 
@@ -356,13 +366,16 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
         List(results) { item in
             VStack(alignment: .leading, spacing: rowSpacing) {
                 Text(item.title).font(titleFont)
+                    .dynamicTypeSize(.xSmall ... .accessibility1)
                 if let subtitle = item.subtitle {
                     Text(subtitle).font(subtitleFont).foregroundColor(subtitleColor)
+                        .dynamicTypeSize(.xSmall ... .accessibility1)
                 }
             }
         }
         .scrollContentBackground(.hidden) // Hides default background
         .background(listBackground ?? Color.white)
+        .dynamicTypeSize(.xSmall ... .accessibility1)
     }
 }
 
@@ -508,6 +521,7 @@ public struct LDSRCHRecentSearchList: View {
                             Text(term)
                                 .font(font)
                                 .foregroundColor(textColor)
+                                .dynamicTypeSize(.xSmall ... .accessibility1)
                         }
 
                         Spacer()
@@ -517,6 +531,7 @@ public struct LDSRCHRecentSearchList: View {
                         }) {
                             Image(systemName: itemDeleteIcon)
                                 .foregroundColor(itemDeleteTint)
+                                .dynamicTypeSize(.xSmall ... .accessibility1)
                         }
                         .buttonStyle(BorderlessButtonStyle())
                     }
@@ -528,11 +543,13 @@ public struct LDSRCHRecentSearchList: View {
                             clearAll()
                         }
                         .foregroundColor(clearButtonColor)
+                        .dynamicTypeSize(.xSmall ... .accessibility1)
                     } else {
                         Button("Clear All") {
                             clearAll()
                         }
                         .foregroundColor(clearButtonColor)
+                        .dynamicTypeSize(.xSmall ... .accessibility1)
                     }
                 }
             }

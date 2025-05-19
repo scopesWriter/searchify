@@ -117,6 +117,7 @@ public struct LDSRCHSearchView: View {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundColor(.gray)
                             .padding(.trailing, 20)
+                            .dynamicTypeSize(.xSmall ... .accessibility1)
                     }
                 }
             }
