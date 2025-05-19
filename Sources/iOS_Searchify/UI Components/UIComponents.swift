@@ -303,12 +303,14 @@ public struct LDSRCHSortMenu: View {
                 }) {
                     HStack {
                         Text(options[index])
-                            .dynamicTypeSize(.xSmall ... .accessibility1)
+                            .dynamicTypeSize(.xSmall ... .large)
                         if selectedIndex == index {
                             Image(systemName: "checkmark")
+                                .dynamicTypeSize(.xSmall ... .large)
                         }
                     }
                 }
+                .dynamicTypeSize(.xSmall ... .large)
             }
         } label: {
             HStack {
@@ -318,22 +320,22 @@ public struct LDSRCHSortMenu: View {
                         .scaledToFit()
                         .frame(width: 16, height: 16)
                         .padding(.trailing, 4)
-                        .dynamicTypeSize(.xSmall ... .accessibility1)
+                        .dynamicTypeSize(.xSmall ... .large)
                 }
                 Text(options[selectedIndex])
                     .font(font)
                     .foregroundColor(textColor)
-                    .dynamicTypeSize(.xSmall ... .accessibility1)
+                    .dynamicTypeSize(.xSmall ... .large)
                 Image(systemName: "chevron.down")
                     .foregroundColor(textColor)
-                    .dynamicTypeSize(.xSmall ... .accessibility1)
+                    .dynamicTypeSize(.xSmall ... .large)
             }
             .padding(.horizontal)
             .padding(.vertical, 6)
             .background(backgroundColor)
             .cornerRadius(cornerRadius)
         }
-        .dynamicTypeSize(.xSmall ... .accessibility1)
+        .dynamicTypeSize(.xSmall ... .large)
     }
 }
 
