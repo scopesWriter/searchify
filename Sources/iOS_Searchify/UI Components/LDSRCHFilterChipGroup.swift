@@ -50,15 +50,16 @@ public extension ChipOption {
     }
     
     static func fromServerItems(_ items: [ServerChipItem]) -> [ChipOption] {
-        var seen = Set<String>()
+        var seen = Set<Int>() // use serverID only
         var result: [ChipOption] = []
 
         for (index, item) in items.enumerated() {
-            let key = "\(item.serverID)-\(item.name)-\(item.title)"
-            if !seen.contains(key) {
-                result.append(ChipOption(id: index, serverID: item.serverID, name: item.name, title: item.title))
-                seen.insert(key)
-            }
+            guard !seen.contains(item.serverID) else { continue }
+
+            result.append(
+                ChipOption(id: index, serverID: item.serverID, name: item.name, title: item.title)
+            )
+            seen.insert(item.serverID)
         }
 
         return result
