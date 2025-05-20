@@ -10,12 +10,14 @@ import SwiftUI
 // MARK: - Layout Options ✨
 
 public struct ChipOption: Identifiable, Hashable {
-    public let id: Int
+    public let id: Int                 // Local unique ID for SwiftUI use
+    public let serverID: Int?          // Optional backend ID for mapping
     public let name: String
     public let title: String
     
-    public init(id: Int, name: String, title: String) {
+    public init(id: Int, serverID: Int? = nil, name: String, title: String) {
         self.id = id
+        self.serverID = serverID
         self.name = name
         self.title = title
     }
@@ -45,6 +47,24 @@ public extension ChipOption {
         }
 
         return result
+    }
+    
+    static func fromServerItems(_ items: [ServerChipItem]) -> [ChipOption] {
+        return items.enumerated().map { index, item in
+            ChipOption(id: index, serverID: item.serverID, name: item.name, title: item.title)
+        }
+    }
+}
+
+public struct ServerChipItem {
+    public let serverID: Int
+    public let name: String
+    public let title: String
+
+    public init(serverID: Int, name: String, title: String) {
+        self.serverID = serverID
+        self.name = name
+        self.title = title
     }
 }
 
