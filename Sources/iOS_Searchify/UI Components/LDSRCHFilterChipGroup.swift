@@ -21,6 +21,33 @@ public struct ChipOption: Identifiable, Hashable {
     }
 }
 
+// MARK: - ChipOption Array Generation Helpers
+
+public extension ChipOption {
+    /// Generates an array of ChipOption with unique IDs from an array of (name, title) pairs.
+    static func generateUnique(from items: [(name: String, title: String)]) -> [ChipOption] {
+        return items.enumerated().map { index, item in
+            ChipOption(id: index, name: item.name, title: item.title)
+        }
+    }
+
+    /// Generates a deduplicated array of ChipOption (by name-title) with unique IDs from an array of (name, title) pairs.
+    static func generateDeduplicated(from items: [(name: String, title: String)]) -> [ChipOption] {
+        var seen = Set<String>()
+        var result: [ChipOption] = []
+
+        for (index, item) in items.enumerated() {
+            let key = "\(item.name)-\(item.title)"
+            if !seen.contains(key) {
+                result.append(ChipOption(id: index, name: item.name, title: item.title))
+                seen.insert(key)
+            }
+        }
+
+        return result
+    }
+}
+
 public enum ChipGroupStyle {
     case menu
     case carousel
@@ -32,6 +59,7 @@ public struct LDSRCHFilterChipGroup: View {
     @Binding public var selectedOptions: Set<Int>
     public var style: ChipGroupStyle
     public var title: String
+    public var allowsMultipleSelection: Bool
     public var onOptionTap: ((ChipOption) -> Void)?
     
     public init(
@@ -39,12 +67,17 @@ public struct LDSRCHFilterChipGroup: View {
         options: [ChipOption],
         selectedOptions: Binding<Set<Int>>,
         style: ChipGroupStyle = .carousel,
+        allowsMultipleSelection: Bool = true,
         onOptionTap: ((ChipOption) -> Void)? = nil
     ) {
+        let idSet = Set(options.map { $0.id })
+        assert(idSet.count == options.count, "⚠️ Duplicate IDs found in ChipOption list. Ensure each ChipOption has a unique id.")
+        
         self.title = title
         self.options = options
         _selectedOptions = selectedOptions
         self.style = style
+        self.allowsMultipleSelection = allowsMultipleSelection
         self.onOptionTap = onOptionTap
     }
     
@@ -126,10 +159,14 @@ public struct LDSRCHFilterChipGroup: View {
     }
     
     private func toggle(_ option: ChipOption) {
-        if selectedOptions.contains(option.id) {
-            selectedOptions.remove(option.id)
+        if allowsMultipleSelection {
+            if selectedOptions.contains(option.id) {
+                selectedOptions.remove(option.id)
+            } else {
+                selectedOptions.insert(option.id)
+            }
         } else {
-            selectedOptions.insert(option.id)
+            selectedOptions = [option.id]
         }
         onOptionTap?(option)
     }
