@@ -84,12 +84,39 @@ public enum ChipGroupStyle {
     case bottomSheet
 }
 
+public struct ChipStyle {
+    public var selectedColor: Color = .blue
+    public var unselectedColor: Color = .gray.opacity(0.2)
+    public var selectedTextColor: Color = .white
+    public var unselectedTextColor: Color = .primary
+    public var font: Font = .body
+    public var icon: Image? = nil
+    public var showCheckmark: Bool = false
+    
+    public init(selectedColor: Color = .blue,
+                unselectedColor: Color = .gray.opacity(0.2),
+                selectedTextColor: Color = .white,
+                unselectedTextColor: Color = .primary,
+                font: Font = .body,
+                icon: Image? = nil,
+                showCheckmark: Bool = false) {
+        self.selectedColor = selectedColor
+        self.unselectedColor = unselectedColor
+        self.selectedTextColor = selectedTextColor
+        self.unselectedTextColor = unselectedTextColor
+        self.font = font
+        self.icon = icon
+        self.showCheckmark = showCheckmark
+    }
+}
+
 public struct LDSRCHFilterChipGroup: View {
     public let options: [ChipOption]
     @Binding public var selectedOptions: Set<Int>
     public var style: ChipGroupStyle
     public var title: String
     public var allowsMultipleSelection: Bool
+    public var chipStyle: ChipStyle
     public var onOptionTap: ((ChipOption) -> Void)?
     
     public init(
@@ -98,6 +125,7 @@ public struct LDSRCHFilterChipGroup: View {
         selectedOptions: Binding<Set<Int>>,
         style: ChipGroupStyle = .carousel,
         allowsMultipleSelection: Bool = true,
+        chipStyle: ChipStyle = ChipStyle(),
         onOptionTap: ((ChipOption) -> Void)? = nil
     ) {
         let idSet = Set(options.map { $0.id })
@@ -108,6 +136,7 @@ public struct LDSRCHFilterChipGroup: View {
         _selectedOptions = selectedOptions
         self.style = style
         self.allowsMultipleSelection = allowsMultipleSelection
+        self.chipStyle = chipStyle
         self.onOptionTap = onOptionTap
     }
     
@@ -181,7 +210,14 @@ public struct LDSRCHFilterChipGroup: View {
         ForEach(options) { option in
             LDSRCHFilterChip(
                 label: option.title,
-                isSelected: selectedOptions.contains(option.id)
+                isSelected: selectedOptions.contains(option.id),
+                selectedColor: chipStyle.selectedColor,
+                unselectedColor: chipStyle.unselectedColor,
+                selectedTextColor: chipStyle.selectedTextColor,
+                unselectedTextColor: chipStyle.unselectedTextColor,
+                font: chipStyle.font,
+                icon: chipStyle.icon,
+                showCheckmark: chipStyle.showCheckmark
             ) {
                 toggle(option)
             }
