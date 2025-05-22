@@ -138,12 +138,12 @@ public struct LDSRCHView: View {
             )
         }
         .padding()
-        .background(Color.clear
-            .contentShape(Rectangle())
-            .onTapGesture {
-                isSearchFocused = false
-            }
-        )
+//        .background(Color.clear
+//            .contentShape(Rectangle())
+//            .onTapGesture {
+//                isSearchFocused = false
+//            }
+//        )
         .ignoresSafeArea(.keyboard)
         .onAppear {
             isSearchFocused = true
