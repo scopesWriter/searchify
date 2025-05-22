@@ -144,6 +144,7 @@ public struct LDSRCHView: View {
                 isSearchFocused = false
             }
         )
+        .ignoresSafeArea(.keyboard)
         .onAppear {
             isSearchFocused = true
         }
