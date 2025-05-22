@@ -90,60 +90,63 @@ public struct LDSRCHView: View {
     // MARK: - Body
 
     public var body: some View {
-        VStack(spacing: 12) {
-            ZStack(alignment: .trailing) {
-                LDSRCHSearchBar(
-                    text: $searchText,
-                    placeholder: searchBarPlaceholder,
-                    backgroundColor: searchBarBackgroundColor,
-                    cornerRadius: searchBarCornerRadius,
-                    iconColor: searchBarIconColor,
-                    textColor: searchBarTextColor,
-                    font: searchBarFont,
-                    padding: searchBarPadding,
-                    placeholderBackgroundColor: searchBarPlaceholderBackgroundColor,
-                    onSearch: {
-                        onSearchSubmit(searchText)
+        ZStack {
+            // Full-screen transparent tap area to dismiss keyboard
+            Color.clear
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    isSearchFocused = false
+                }
+
+            VStack(spacing: 12) {
+                ZStack(alignment: .trailing) {
+                    LDSRCHSearchBar(
+                        text: $searchText,
+                        placeholder: searchBarPlaceholder,
+                        backgroundColor: searchBarBackgroundColor,
+                        cornerRadius: searchBarCornerRadius,
+                        iconColor: searchBarIconColor,
+                        textColor: searchBarTextColor,
+                        font: searchBarFont,
+                        padding: searchBarPadding,
+                        placeholderBackgroundColor: searchBarPlaceholderBackgroundColor,
+                        onSearch: {
+                            onSearchSubmit(searchText)
+                        }
+                    )
+                    .focused($isSearchFocused)
+
+                    if !searchText.isEmpty {
+                        Button(action: {
+                            searchText = ""
+                        }) {
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundColor(.gray)
+                                .padding(.trailing, 20)
+                                .dynamicTypeSize(.xSmall ... .accessibility1)
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                    }
+                }
+
+                LDSRCHRecentSearchList(
+                    storageKey: "recent_searches",
+                    maxStoredKeys: recentListMaxKeys,
+                    showClearButton: recentListShowClearButton,
+                    font: recentListFont,
+                    headerColor: recentListHeaderColor,
+                    textColor: recentListTextColor,
+                    clearButtonColor: recentListClearButtonColor,
+                    itemDeleteIcon: recentListItemDeleteIcon,
+                    itemDeleteTint: recentListItemDeleteTint,
+                    onSelect: { term in
+                        searchText = term
+                        onSearchSubmit(term)
                     }
                 )
-                .focused($isSearchFocused)
-
-                if !searchText.isEmpty {
-                    Button(action: {
-                        searchText = ""
-                    }) {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundColor(.gray)
-                            .padding(.trailing, 20)
-                            .dynamicTypeSize(.xSmall ... .accessibility1)
-                    }
-                    .buttonStyle(PlainButtonStyle())
-                }
             }
-
-            LDSRCHRecentSearchList(
-                storageKey: "recent_searches",
-                maxStoredKeys: recentListMaxKeys,
-                showClearButton: recentListShowClearButton,
-                font: recentListFont,
-                headerColor: recentListHeaderColor,
-                textColor: recentListTextColor,
-                clearButtonColor: recentListClearButtonColor,
-                itemDeleteIcon: recentListItemDeleteIcon,
-                itemDeleteTint: recentListItemDeleteTint,
-                onSelect: { term in
-                    searchText = term
-                    onSearchSubmit(term)
-                }
-            )
         }
         .padding()
-//        .background(Color.clear
-//            .contentShape(Rectangle())
-//            .onTapGesture {
-//                isSearchFocused = false
-//            }
-//        )
         .ignoresSafeArea(.keyboard)
         .onAppear {
             isSearchFocused = true
