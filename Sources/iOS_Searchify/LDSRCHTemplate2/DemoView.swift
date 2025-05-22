@@ -138,7 +138,7 @@ public struct HomeView: View {
                 .padding()
                 
                 NavigationLink(
-                    destination: LDSRCHSearchView(
+                    destination: LDSRCHView(
                         searchText: $searchText,
                         onSearchSubmit: { term in
                             searchText = term
