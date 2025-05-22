@@ -528,27 +528,29 @@ public struct LDSRCHRecentSearchList: View {
         List {
             Section(header: Text("Recent Searches").foregroundColor(headerColor)) {
                 ForEach(recentSearches, id: \.self) { term in
-                    HStack {
-                        Button(action: {
-                            onSelect(term)
-                        }) {
+                    Button(action: {
+                        onSelect(term)
+                    }) {
+                        HStack {
                             Text(term)
                                 .font(font)
                                 .foregroundColor(textColor)
                                 .dynamicTypeSize(.xSmall ... .accessibility1)
-                        }
 
-                        Spacer()
+                            Spacer()
 
-                        Button(action: {
-                            delete(term: term)
-                        }) {
-                            Image(systemName: itemDeleteIcon)
-                                .foregroundColor(itemDeleteTint)
-                                .dynamicTypeSize(.xSmall ... .accessibility1)
+                            Button(action: {
+                                delete(term: term)
+                            }) {
+                                Image(systemName: itemDeleteIcon)
+                                    .foregroundColor(itemDeleteTint)
+                                    .dynamicTypeSize(.xSmall ... .accessibility1)
+                            }
+                            .buttonStyle(BorderlessButtonStyle())
                         }
-                        .buttonStyle(BorderlessButtonStyle())
+                        .contentShape(Rectangle()) // Ensures full row is tappable
                     }
+                    .buttonStyle(PlainButtonStyle()) // Prevents unwanted styling
                 }
 
                 if showClearButton && !recentSearches.isEmpty {
