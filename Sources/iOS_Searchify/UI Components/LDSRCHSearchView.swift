@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-public struct LDSRCHSearchView: View {
+public struct LDSRCHView: View {
     // MARK: - Binding
 
     @Binding var searchText: String
@@ -68,7 +68,6 @@ public struct LDSRCHSearchView: View {
         _searchText = searchText
         self.onSearchSubmit = onSearchSubmit
 
-        // Assign Search Bar Styles
         self.searchBarPlaceholder = searchBarPlaceholder
         self.searchBarBackgroundColor = searchBarBackgroundColor
         self.searchBarCornerRadius = searchBarCornerRadius
@@ -78,7 +77,6 @@ public struct LDSRCHSearchView: View {
         self.searchBarPadding = searchBarPadding
         self.searchBarPlaceholderBackgroundColor = searchBarPlaceholderBackgroundColor
 
-        // Assign Recent List Styles
         self.recentListMaxKeys = recentListMaxKeys
         self.recentListShowClearButton = recentListShowClearButton
         self.recentListFont = recentListFont
@@ -92,7 +90,7 @@ public struct LDSRCHSearchView: View {
     // MARK: - Body
 
     public var body: some View {
-        VStack {
+        VStack(spacing: 12) {
             ZStack(alignment: .trailing) {
                 LDSRCHSearchBar(
                     text: $searchText,
@@ -119,10 +117,12 @@ public struct LDSRCHSearchView: View {
                             .padding(.trailing, 20)
                             .dynamicTypeSize(.xSmall ... .accessibility1)
                     }
+                    .buttonStyle(PlainButtonStyle())
                 }
             }
 
             LDSRCHRecentSearchList(
+                storageKey: "recent_searches",
                 maxStoredKeys: recentListMaxKeys,
                 showClearButton: recentListShowClearButton,
                 font: recentListFont,
@@ -137,10 +137,13 @@ public struct LDSRCHSearchView: View {
                 }
             )
         }
-        .contentShape(Rectangle())
-        .onTapGesture {
-            isSearchFocused = false
-        }
+        .padding()
+        .background(Color.clear
+            .contentShape(Rectangle())
+            .onTapGesture {
+                isSearchFocused = false
+            }
+        )
         .onAppear {
             isSearchFocused = true
         }
