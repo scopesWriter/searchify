@@ -144,10 +144,8 @@ public struct LDSRCHFilterChipGroup: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if style != .bottomSheet {
-                Text(title)
-                    .font(.headline)
-            }
+            Text(title)
+                .font(.headline)
             
             switch style {
             case .carousel:
@@ -175,11 +173,11 @@ public struct LDSRCHFilterChipGroup: View {
 
             case .bottomSheet:
                 VStack(alignment: .leading, spacing: 16) {
-                    if !title.isEmpty {
-                        Text(title)
-                            .font(.headline)
-                            .padding(.bottom, 4)
-                    }
+//                    if !title.isEmpty {
+//                        Text(title)
+//                            .font(.headline)
+//                            .padding(.bottom, 4)
+//                    }
 
                     ForEach(options) { option in
                         VStack(spacing: 5) {
