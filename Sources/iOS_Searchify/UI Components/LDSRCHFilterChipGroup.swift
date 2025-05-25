@@ -144,9 +144,11 @@ public struct LDSRCHFilterChipGroup: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title)
-                .font(.headline)
-
+            if style != .bottomSheet {
+                Text(title)
+                    .font(.headline)
+            }
+            
             switch style {
             case .carousel:
                 ScrollView(.horizontal, showsIndicators: false) {
