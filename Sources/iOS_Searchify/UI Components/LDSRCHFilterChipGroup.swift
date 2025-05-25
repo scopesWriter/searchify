@@ -14,7 +14,7 @@ public struct LDSRCHChipOption: Identifiable, Hashable {
     public let serverID: Int? // Optional backend ID for mapping
     public let name: String
     public let title: String
-
+    
     public init(id: Int, serverID: Int? = nil, name: String, title: String) {
         self.id = id
         self.serverID = serverID
@@ -32,12 +32,12 @@ public extension LDSRCHChipOption {
             LDSRCHChipOption(id: index, name: item.name, title: item.title)
         }
     }
-
+    
     /// Generates a deduplicated array of ChipOption (by name-title) with unique IDs from an array of (name, title) pairs.
     static func generateDeduplicated(from items: [(name: String, title: String)]) -> [LDSRCHChipOption] {
         var seen = Set<String>()
         var result: [LDSRCHChipOption] = []
-
+        
         for (index, item) in items.enumerated() {
             let key = "\(item.name)-\(item.title)"
             if !seen.contains(key) {
@@ -45,23 +45,23 @@ public extension LDSRCHChipOption {
                 seen.insert(key)
             }
         }
-
+        
         return result
     }
-
+    
     static func fromServerItems(_ items: [ServerChipItem]) -> [LDSRCHChipOption] {
         var seen = Set<Int>() // use serverID only
         var result: [LDSRCHChipOption] = []
-
+        
         for (index, item) in items.enumerated() {
             guard !seen.contains(item.serverID) else { continue }
-
+            
             result.append(
                 LDSRCHChipOption(id: index, serverID: item.serverID, name: item.name, title: item.title)
             )
             seen.insert(item.serverID)
         }
-
+        
         return result
     }
 }
@@ -70,7 +70,7 @@ public struct ServerChipItem {
     public let serverID: Int
     public let name: String
     public let title: String
-
+    
     public init(serverID: Int, name: String, title: String) {
         self.serverID = serverID
         self.name = name
@@ -92,7 +92,7 @@ public struct LDSRCHChipStyle {
     public var font: Font = .body
     public var icon: Image?
     public var showCheckmark: Bool = false
-
+    
     public init(
         selectedColor: Color = .blue,
         unselectedColor: Color = .gray.opacity(0.2),
@@ -120,7 +120,7 @@ public struct LDSRCHFilterChipGroup: View {
     public var allowsMultipleSelection: Bool
     public var chipStyle: LDSRCHChipStyle
     public var onOptionTap: ((LDSRCHChipOption) -> Void)?
-
+    
     public init(
         title: String,
         options: [LDSRCHChipOption],
@@ -132,7 +132,7 @@ public struct LDSRCHFilterChipGroup: View {
     ) {
         let idSet = Set(options.map { $0.id })
         assert(idSet.count == options.count, "⚠️ Duplicate IDs found in ChipOption list. Ensure each ChipOption has a unique id.")
-
+        
         self.title = title
         self.options = options
         _selectedOptions = selectedOptions
@@ -141,7 +141,7 @@ public struct LDSRCHFilterChipGroup: View {
         self.chipStyle = chipStyle
         self.onOptionTap = onOptionTap
     }
-
+    
     public var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
@@ -154,7 +154,7 @@ public struct LDSRCHFilterChipGroup: View {
                         chipViews
                     }
                 }
-
+                
             case .menu:
                 Menu {
                     ForEach(options) { option in
@@ -170,15 +170,9 @@ public struct LDSRCHFilterChipGroup: View {
                         .background(Color(.systemGray6))
                         .cornerRadius(8)
                 }
-
+                
             case .bottomSheet:
                 VStack(alignment: .leading, spacing: 16) {
-//                    if !title.isEmpty {
-//                        Text(title)
-//                            .font(.headline)
-//                            .padding(.bottom, 4)
-//                    }
-
                     ForEach(options) { option in
                         VStack(spacing: 5) {
                             Button(action: {
@@ -207,7 +201,7 @@ public struct LDSRCHFilterChipGroup: View {
             }
         }
     }
-
+    
     private var chipViews: some View {
         ForEach(options) { option in
             LDSRCHFilterChip(
@@ -225,7 +219,7 @@ public struct LDSRCHFilterChipGroup: View {
             }
         }
     }
-
+    
     private func toggle(_ option: LDSRCHChipOption) {
         if allowsMultipleSelection {
             if selectedOptions.contains(option.id) {
