@@ -12,7 +12,7 @@ import Foundation
 public struct LDSRCHFilter: Hashable {
     public let key: String
     public let value: String
-
+    
     public init(key: String, value: String) {
         self.key = key
         self.value = value

@@ -9,16 +9,16 @@ import SwiftUI
 
 public struct LDSRCHView: View {
     // MARK: - Binding
-
+    
     @Binding var searchText: String
     @FocusState private var isSearchFocused: Bool
-
+    
     // MARK: - Callbacks
-
+    
     public var onSearchSubmit: (String) -> Void
-
+    
     // MARK: - Search Bar Styling
-
+    
     public var searchBarPlaceholder: String
     public var searchBarBackgroundColor: Color
     public var searchBarCornerRadius: CGFloat
@@ -27,9 +27,9 @@ public struct LDSRCHView: View {
     public var searchBarFont: Font
     public var searchBarPadding: EdgeInsets
     public var searchBarPlaceholderBackgroundColor: Color
-
+    
     // MARK: - Recent List Styling
-
+    
     public var recentListMaxKeys: Int
     public var recentListShowClearButton: Bool
     public var recentListFont: Font
@@ -38,13 +38,13 @@ public struct LDSRCHView: View {
     public var recentListClearButtonColor: Color
     public var recentListItemDeleteIcon: String
     public var recentListItemDeleteTint: Color
-
+    
     // MARK: - Init
-
+    
     public init(
         searchText: Binding<String>,
         onSearchSubmit: @escaping (String) -> Void,
-
+        
         // Search Bar Defaults
         searchBarPlaceholder: String = "Search",
         searchBarBackgroundColor: Color = Color(.systemGray6),
@@ -54,7 +54,7 @@ public struct LDSRCHView: View {
         searchBarFont: Font = .body,
         searchBarPadding: EdgeInsets = EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8),
         searchBarPlaceholderBackgroundColor: Color = .clear,
-
+        
         // Recent List Defaults
         recentListMaxKeys: Int = 10,
         recentListShowClearButton: Bool = true,
@@ -67,7 +67,7 @@ public struct LDSRCHView: View {
     ) {
         _searchText = searchText
         self.onSearchSubmit = onSearchSubmit
-
+        
         self.searchBarPlaceholder = searchBarPlaceholder
         self.searchBarBackgroundColor = searchBarBackgroundColor
         self.searchBarCornerRadius = searchBarCornerRadius
@@ -76,7 +76,7 @@ public struct LDSRCHView: View {
         self.searchBarFont = searchBarFont
         self.searchBarPadding = searchBarPadding
         self.searchBarPlaceholderBackgroundColor = searchBarPlaceholderBackgroundColor
-
+        
         self.recentListMaxKeys = recentListMaxKeys
         self.recentListShowClearButton = recentListShowClearButton
         self.recentListFont = recentListFont
@@ -86,9 +86,9 @@ public struct LDSRCHView: View {
         self.recentListItemDeleteIcon = recentListItemDeleteIcon
         self.recentListItemDeleteTint = recentListItemDeleteTint
     }
-
+    
     // MARK: - Body
-
+    
     public var body: some View {
         VStack(spacing: 12) {
             ZStack(alignment: .trailing) {
@@ -107,7 +107,7 @@ public struct LDSRCHView: View {
                     }
                 )
                 .focused($isSearchFocused)
-
+                
                 if !searchText.isEmpty {
                     Button(action: {
                         searchText = ""
@@ -120,7 +120,7 @@ public struct LDSRCHView: View {
                     .buttonStyle(PlainButtonStyle())
                 }
             }
-
+            
             LDSRCHRecentSearchList(
                 storageKey: "recent_searches",
                 maxStoredKeys: recentListMaxKeys,
@@ -139,7 +139,6 @@ public struct LDSRCHView: View {
         }
         .padding()
         .background(
-            // 🔥 Key fix: put this on the background so it doesn't intercept taps inside lists
             Color.clear
                 .contentShape(Rectangle())
                 .onTapGesture {

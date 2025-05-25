@@ -13,7 +13,7 @@ public struct LDSRCHResultModel: LDSRCHStorable, Identifiable, Codable {
     public let subtitle: String?
     public let price: Double?
     public let codableMetadata: [String: AnyCodable]?
-
+    
     public init(
         id: UUID = UUID(),
         title: String,
@@ -27,7 +27,7 @@ public struct LDSRCHResultModel: LDSRCHStorable, Identifiable, Codable {
         self.price = price
         codableMetadata = metadata
     }
-
+    
     /// Conforming to LDSRCHStorable's required metadata
     public var metadata: [String: Any]? {
         codableMetadata?.mapValues { $0.value }

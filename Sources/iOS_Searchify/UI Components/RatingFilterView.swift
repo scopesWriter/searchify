@@ -8,27 +8,28 @@
 import SwiftUI
 
 struct RatingOption: Identifiable, Equatable {
-    var id: Int           // Backend-provided ID
-    var name: String      // Display label e.g., "4+ stars"
-    var value: Int        // 1...5 value
+    var id: Int // Backend-provided ID
+    var name: String // Display label e.g., "4+ stars"
+    var value: Int // 1...5 value
 }
 
 // MARK: - View
+
 struct RatingFilterView: View {
     var title: String = "Customer Review"
     @Binding var selectedOption: RatingOption?
-
+    
     let options: [RatingOption] = (1 ... 5).reversed().map {
         RatingOption(id: $0, name: "\($0)+ stars", value: $0)
     }
-
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(title)
                 .font(.headline)
                 .padding(.horizontal)
                 .dynamicTypeSize(.xSmall ... .accessibility1)
-
+            
             ForEach(options) { option in
                 Button(action: {
                     selectedOption = option
@@ -57,22 +58,3 @@ struct RatingFilterView: View {
         .padding(.horizontal)
     }
 }
-
-
-// MARK: - Usage Example
-
-// @State private var selectedRatingOption: RatingOption?
-//
-// RatingFilterView(title: "Rating Filter", selectedOption: $selectedRatingOption)
-
-// MARK: - Example of extracting data to send to backend
-
-// if let selected = selectedRatingOption {
-//     let idToSend = selected.id         // e.g. 4
-//     let nameToSend = selected.name     // "4+ stars"
-//     let valueToSend = selected.value   // 4
-//     print("Sending to backend: ID=\(idToSend), Name=\(nameToSend), Value=\(valueToSend)")
-// }
-
-
-

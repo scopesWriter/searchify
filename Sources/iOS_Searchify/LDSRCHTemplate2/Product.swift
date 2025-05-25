@@ -18,7 +18,7 @@ struct Product: LDSRCHStorable {
     let metadata: [String: Any]?
     let rating: Double? = nil
     let dateAdded: Date? = nil
-
+    
     init(
         title: String,
         subtitle: String?,
@@ -41,7 +41,7 @@ struct Movie: LDSRCHStorable {
     let subtitle: String?
     let rating: Int
     let metadata: [String: Any]?
-
+    
     init(
         title: String,
         subtitle: String?,
