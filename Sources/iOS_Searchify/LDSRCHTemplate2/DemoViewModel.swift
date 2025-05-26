@@ -8,25 +8,21 @@
 import Combine
 import Foundation
 
-protocol SearchableItem {
-    var sortableOption: String { get }
-}
-
-final class DemoSearchViewModel: ObservableObject {
+final class DemoSearchViewModel<T: LDSRCHStorable>: ObservableObject {
     enum Route: Hashable {
         case recentSearches
     }
     
     @Published var query: String = ""
     @Published var selectedSortIndex: Int? = nil
-    @Published var results: [Product] = []
+    @Published var results: [T] = []
     @Published var recentSearches: [String] = []
     @Published var isShowingRecentSearches: Bool = false
     @Published var route: Route?
     @Published var selectedCategory: String? = nil
     
     private(set) var sortOptions: [(String, LDSRCHSortingOption)] = []
-    private var engine: LDSRCHEngine<Product>
+    private var engine: LDSRCHEngine<T>
     
     private let recentSearchKey = "recent_searches"
     public var maxRecentSearches: Int = 10
@@ -41,23 +37,10 @@ final class DemoSearchViewModel: ObservableObject {
         "Meat",
     ]
     
-    init(maxRecentSearches: Int = 10) {
+    init(dataSource: [T], maxRecentSearches: Int = 10) {
         self.maxRecentSearches = maxRecentSearches
         
-        let items: [Product] = [
-            Product(title: "iPhone", subtitle: "Gadget", price: 999.0, category: "Tech"),
-            Product(title: "Banana", subtitle: "Fruit", price: 79.0, category: "Food"),
-            Product(title: "Inception", subtitle: "Sci-Fi", price: 908.2, category: "Thriller"),
-            Product(title: "The Room", subtitle: "Drama?", price: 22.9, category: "Cult"),
-            Product(title: "The Beyoun", subtitle: "Solutions", price: 23.11, category: "Company"),
-            Product(title: "Areeb", subtitle: "Solutions", price: 17.2, category: "Company"),
-            Product(title: "Apple", subtitle: "Fruit", price: 26.3, category: "Food"),
-            Product(title: "Watermelon", subtitle: "Fruit", price: 20.44, category: "Food"),
-            Product(title: "Water", subtitle: "Liquid", price: 2.98, category: "Liquid"),
-            Product(title: "Basteramy", subtitle: "Meat", price: 55.7, category: "Food"),
-        ]
-        
-        engine = LDSRCHEngine(data: items)
+        engine = LDSRCHEngine(data: dataSource)
         
         sortOptions = [
             ("Title A–Z 🔤", .ascending { lhs, rhs in
@@ -81,7 +64,6 @@ final class DemoSearchViewModel: ObservableObject {
                 return (l.dateAdded ?? Date.distantPast) > (r.dateAdded ?? Date.distantPast) // Assuming Product has a 'dateAdded'
             }),
         ]
-        
         results = engine.results
         loadRecentSearches()
     }

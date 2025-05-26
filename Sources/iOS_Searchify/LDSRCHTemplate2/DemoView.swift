@@ -8,10 +8,10 @@
 import SwiftUI
 
 @available(iOS 16.0, *)
-struct DemoView: View {
+struct DemoView<T: LDSRCHStorable>: View {
     // MARK: - Properties
     
-    @ObservedObject var viewModel = DemoSearchViewModel()
+    @ObservedObject var viewModel: DemoSearchViewModel<T>
     @State private var navigationPath = NavigationPath()
     
     // MARK: - Layout Components
@@ -88,8 +88,8 @@ struct DemoView: View {
     }
 }
 
-public struct HomeView: View {
-    @ObservedObject var viewModel: DemoSearchViewModel
+public struct HomeView<T: LDSRCHStorable>: View {
+    @ObservedObject var viewModel: DemoSearchViewModel<T>
     @Binding var searchText: String
     @State private var navigateToSearch = false
     
