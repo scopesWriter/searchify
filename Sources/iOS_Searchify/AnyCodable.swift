@@ -5,18 +5,17 @@
 //  Created by Bishoy Badie on 06/04/2025.
 //
 
-
 // AnyCodable.swift
 import Foundation
 
 /// Type-erased wrapper to allow storing `Any` in `Codable` objects.
 public struct AnyCodable: Codable {
     public let value: Any
-
+    
     public init(_ value: Any) {
         self.value = value
     }
-
+    
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let intVal = try? container.decode(Int.self) {
@@ -31,7 +30,7 @@ public struct AnyCodable: Codable {
             throw DecodingError.dataCorruptedError(in: container, debugDescription: "Unsupported type")
         }
     }
-
+    
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch value {
