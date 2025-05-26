@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct RangeSliderView: View {
+struct LDSRCHRangeSliderView: View {
     @Binding var range: ClosedRange<Double>
     var bounds: ClosedRange<Double> = 0 ... 1000
     

@@ -15,7 +15,7 @@ struct RatingOption: Identifiable, Equatable {
 
 // MARK: - View
 
-struct RatingFilterView: View {
+struct LDSRCHRatingFilterView: View {
     public let title: String
     @Binding public var selectedOption: RatingOption?
     public let options: [RatingOption]
