@@ -16,12 +16,9 @@ struct RatingOption: Identifiable, Equatable {
 // MARK: - View
 
 struct RatingFilterView: View {
-    var title: String = "Customer Review"
-    @Binding var selectedOption: RatingOption?
-    
-    let options: [RatingOption] = (1 ... 5).reversed().map {
-        RatingOption(id: $0, name: "\($0)+ stars", value: $0)
-    }
+    public let title: String
+    @Binding public var selectedOption: RatingOption?
+    public let options: [RatingOption]
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
