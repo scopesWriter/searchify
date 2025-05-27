@@ -46,15 +46,11 @@ public struct LDSRCHSortMenu: View {
                 }) {
                     HStack {
                         Text(options[index])
-                            .font(.body) // Explicitly set
-                            .dynamicTypeSize(.xSmall ... .large)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
+                            .font(font)
+                            .dynamicTypeSize(.xSmall ... .xxLarge)
                         if selectedIndex == index {
                             Image(systemName: "checkmark")
                                 .dynamicTypeSize(.xSmall ... .large)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.7)
                         }
                     }
                     .dynamicTypeSize(.xSmall ... .large)
@@ -67,23 +63,18 @@ public struct LDSRCHSortMenu: View {
                     menuIcon
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 16, height: 16)
+                        .frame(minWidth: 16, idealWidth: 20, maxWidth: 24)
+                        .frame(minHeight: 16, idealHeight: 20, maxHeight: 24)
                         .padding(.trailing, 4)
-                        .dynamicTypeSize(.xSmall ... .large)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
+                        .dynamicTypeSize(.xSmall ... .xxLarge)
                 }
                 Text(options[selectedIndex])
                     .font(font)
                     .foregroundColor(textColor)
                     .dynamicTypeSize(.xSmall ... .large)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
                 Image(systemName: "chevron.down")
                     .foregroundColor(textColor)
                     .dynamicTypeSize(.xSmall ... .large)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
             }
             .padding(.horizontal)
             .padding(.vertical, 6)
