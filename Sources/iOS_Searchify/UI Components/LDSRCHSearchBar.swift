@@ -19,6 +19,7 @@ public struct LDSRCHSearchBar: View {
     public var placeholderBackgroundColor: Color
     public var icon: String // New parameter for icon
     public var onSearch: (() -> Void)?
+    public var isRTL: Bool
 
     @FocusState private var isFocused: Bool
 
@@ -33,7 +34,8 @@ public struct LDSRCHSearchBar: View {
         padding: EdgeInsets = EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8),
         placeholderBackgroundColor: Color = Color.clear,
         icon: String = "magnifyingglass", // Default value set to "magnifyingglass"
-        onSearch: (() -> Void)? = nil
+        onSearch: (() -> Void)? = nil,
+        isRTL: Bool = true
     ) {
         _text = text
         self.placeholder = placeholder
@@ -46,6 +48,7 @@ public struct LDSRCHSearchBar: View {
         self.placeholderBackgroundColor = placeholderBackgroundColor
         self.icon = icon
         self.onSearch = onSearch
+        self.isRTL = isRTL
     }
 
     public var body: some View {
@@ -82,6 +85,7 @@ public struct LDSRCHSearchBar: View {
         }
         .padding(.horizontal)
         .dynamicTypeSize(.xSmall ... .large)
+        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
     }
 
     private func handleSearchSubmit() {

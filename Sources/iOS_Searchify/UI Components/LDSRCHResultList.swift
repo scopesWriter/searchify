@@ -16,6 +16,7 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
     public var subtitleColor: Color
     public var rowSpacing: CGFloat
     public var listBackground: Color?
+    public var isRTL: Bool
 
     public init(
         results: [Result],
@@ -23,7 +24,8 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
         subtitleFont: Font = .subheadline,
         subtitleColor: Color = .gray,
         rowSpacing: CGFloat = 8,
-        listBackground: Color? = nil
+        listBackground: Color? = nil,
+        isRTL: Bool = true
     ) {
         self.results = results
         self.titleFont = titleFont
@@ -31,6 +33,7 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
         self.subtitleColor = subtitleColor
         self.rowSpacing = rowSpacing
         self.listBackground = listBackground
+        self.isRTL = isRTL
     }
 
     public var body: some View {
@@ -47,6 +50,7 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
         .scrollContentBackground(.hidden) // Hides default background
         .background(listBackground ?? Color.white)
         .dynamicTypeSize(.xSmall ... .accessibility1)
+        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
     }
 }
 

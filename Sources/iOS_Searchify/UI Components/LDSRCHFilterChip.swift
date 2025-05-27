@@ -18,6 +18,7 @@ public struct LDSRCHFilterChip: View {
     public var font: Font
     public var icon: Image?
     public var showCheckmark: Bool
+    public var isRTL: Bool
 
     public init(
         label: String,
@@ -29,6 +30,7 @@ public struct LDSRCHFilterChip: View {
         font: Font = .body,
         icon: Image? = nil,
         showCheckmark: Bool = true,
+        isRTL: Bool = true,
         action: @escaping () -> Void
     ) {
         self.label = label
@@ -40,6 +42,7 @@ public struct LDSRCHFilterChip: View {
         self.font = font
         self.icon = icon
         self.showCheckmark = showCheckmark
+        self.isRTL = isRTL
         self.action = action
     }
 
@@ -69,5 +72,6 @@ public struct LDSRCHFilterChip: View {
             .foregroundColor(isSelected ? selectedTextColor : unselectedTextColor)
             .cornerRadius(16)
         }
+        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
     }
 }

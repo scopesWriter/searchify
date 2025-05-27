@@ -120,6 +120,7 @@ public struct LDSRCHFilterChipGroup: View {
     public var allowsMultipleSelection: Bool
     public var chipStyle: LDSRCHChipStyle
     public var onOptionTap: ((LDSRCHChipOption) -> Void)?
+    public var isRTL: Bool
     
     public init(
         title: String,
@@ -128,7 +129,8 @@ public struct LDSRCHFilterChipGroup: View {
         style: LDSRCHChipGroupStyle = .carousel,
         allowsMultipleSelection: Bool = true,
         chipStyle: LDSRCHChipStyle = LDSRCHChipStyle(),
-        onOptionTap: ((LDSRCHChipOption) -> Void)? = nil
+        onOptionTap: ((LDSRCHChipOption) -> Void)? = nil,
+        isRTL: Bool = true
     ) {
         let idSet = Set(options.map { $0.id })
         assert(idSet.count == options.count, "⚠️ Duplicate IDs found in ChipOption list. Ensure each ChipOption has a unique id.")
@@ -140,6 +142,7 @@ public struct LDSRCHFilterChipGroup: View {
         self.allowsMultipleSelection = allowsMultipleSelection
         self.chipStyle = chipStyle
         self.onOptionTap = onOptionTap
+        self.isRTL = isRTL
     }
     
     public var body: some View {
@@ -200,6 +203,7 @@ public struct LDSRCHFilterChipGroup: View {
                 .padding(.horizontal)
             }
         }
+        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
     }
     
     private var chipViews: some View {

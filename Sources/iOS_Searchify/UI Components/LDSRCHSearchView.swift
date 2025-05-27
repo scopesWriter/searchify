@@ -39,6 +39,10 @@ public struct LDSRCHView: View {
     public var recentListItemDeleteIcon: String
     public var recentListItemDeleteTint: Color
     
+    // MARK: - RTL Layout
+    
+    public var isRTL: Bool
+    
     // MARK: - Init
     
     public init(
@@ -63,7 +67,8 @@ public struct LDSRCHView: View {
         recentListTextColor: Color = .primary,
         recentListClearButtonColor: Color = .red,
         recentListItemDeleteIcon: String = "xmark.circle.fill",
-        recentListItemDeleteTint: Color = .red
+        recentListItemDeleteTint: Color = .red,
+        isRTL: Bool = true
     ) {
         _searchText = searchText
         self.onSearchSubmit = onSearchSubmit
@@ -85,6 +90,8 @@ public struct LDSRCHView: View {
         self.recentListClearButtonColor = recentListClearButtonColor
         self.recentListItemDeleteIcon = recentListItemDeleteIcon
         self.recentListItemDeleteTint = recentListItemDeleteTint
+        
+        self.isRTL = isRTL
     }
     
     // MARK: - Body
@@ -104,7 +111,8 @@ public struct LDSRCHView: View {
                     placeholderBackgroundColor: searchBarPlaceholderBackgroundColor,
                     onSearch: {
                         onSearchSubmit(searchText)
-                    }
+                    },
+                    isRTL: isRTL
                 )
                 .focused($isSearchFocused)
                 
@@ -131,6 +139,7 @@ public struct LDSRCHView: View {
                 clearButtonColor: recentListClearButtonColor,
                 itemDeleteIcon: recentListItemDeleteIcon,
                 itemDeleteTint: recentListItemDeleteTint,
+                isRTL: isRTL,
                 onSelect: { term in
                     searchText = term
                     onSearchSubmit(term)
@@ -149,5 +158,6 @@ public struct LDSRCHView: View {
         .onAppear {
             isSearchFocused = true
         }
+        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
     }
 }

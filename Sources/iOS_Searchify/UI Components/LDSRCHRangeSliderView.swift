@@ -10,12 +10,15 @@ import SwiftUI
 struct LDSRCHRangeSliderView: View {
     @Binding var range: ClosedRange<Double>
     var bounds: ClosedRange<Double> = 0 ... 1000
+    var isRTL: Bool = true
     
     var body: some View {
         GeometryReader { geo in
             let sliderWidth = geo.size.width
-            let lowerThumbX = sliderWidth * CGFloat((range.lowerBound - bounds.lowerBound) / (bounds.upperBound - bounds.lowerBound))
-            let upperThumbX = sliderWidth * CGFloat((range.upperBound - bounds.lowerBound) / (bounds.upperBound - bounds.lowerBound))
+            let lowerThumbRatio = (range.lowerBound - bounds.lowerBound) / (bounds.upperBound - bounds.lowerBound)
+            let upperThumbRatio = (range.upperBound - bounds.lowerBound) / (bounds.upperBound - bounds.lowerBound)
+            let lowerThumbX = isRTL ? sliderWidth * CGFloat(1 - upperThumbRatio) : sliderWidth * CGFloat(lowerThumbRatio)
+            let upperThumbX = isRTL ? sliderWidth * CGFloat(1 - lowerThumbRatio) : sliderWidth * CGFloat(upperThumbRatio)
             
             ZStack(alignment: .leading) {
                 // Inactive track
@@ -38,7 +41,8 @@ struct LDSRCHRangeSliderView: View {
                     .gesture(
                         DragGesture()
                             .onChanged { value in
-                                let newLower = Double(value.location.x / sliderWidth) * (bounds.upperBound - bounds.lowerBound) + bounds.lowerBound
+                                let relativeX = isRTL ? sliderWidth - value.location.x : value.location.x
+                                let newLower = Double(relativeX / sliderWidth) * (bounds.upperBound - bounds.lowerBound) + bounds.lowerBound
                                 range = max(bounds.lowerBound, min(newLower, range.upperBound - 1)) ... range.upperBound
                             }
                     )
@@ -52,7 +56,8 @@ struct LDSRCHRangeSliderView: View {
                     .gesture(
                         DragGesture()
                             .onChanged { value in
-                                let newUpper = Double(value.location.x / sliderWidth) * (bounds.upperBound - bounds.lowerBound) + bounds.lowerBound
+                                let relativeX = isRTL ? sliderWidth - value.location.x : value.location.x
+                                let newUpper = Double(relativeX / sliderWidth) * (bounds.upperBound - bounds.lowerBound) + bounds.lowerBound
                                 range = range.lowerBound ... min(bounds.upperBound, max(newUpper, range.lowerBound + 1))
                             }
                     )

@@ -13,6 +13,7 @@ struct DemoView<T: LDSRCHStorable>: View {
     
     @ObservedObject var viewModel: DemoSearchViewModel<T>
     @State private var navigationPath = NavigationPath()
+    var isRTL: Bool = true
     
     // MARK: - Layout Components
     
@@ -21,7 +22,7 @@ struct DemoView<T: LDSRCHStorable>: View {
             VStack(alignment: .leading, spacing: 16) {
                 // MARK: - Search Bar
                 
-                HomeView(viewModel: viewModel, searchText: $viewModel.query)
+                HomeView(viewModel: viewModel, searchText: $viewModel.query, isRTL: isRTL)
                     .frame(height: 60)
                 
                 // MARK: - Filter Chips
@@ -36,7 +37,8 @@ struct DemoView<T: LDSRCHStorable>: View {
                                 unselectedColor: .gray.opacity(0.2),
                                 selectedTextColor: .white,
                                 unselectedTextColor: .primary,
-                                font: .subheadline
+                                font: .subheadline,
+                                isRTL: isRTL
                             ) {
                                 if viewModel.selectedSortIndex == index {
                                     // If already selected → de-select
@@ -60,7 +62,8 @@ struct DemoView<T: LDSRCHStorable>: View {
                         ForEach(viewModel.categories, id: \.self) { category in
                             LDSRCHFilterChip(
                                 label: category,
-                                isSelected: viewModel.selectedCategory == category || (category == "All" && viewModel.selectedCategory == nil)
+                                isSelected: viewModel.selectedCategory == category || (category == "All" && viewModel.selectedCategory == nil),
+                                isRTL: isRTL
                             ) {
                                 viewModel.selectedCategory = (category == "All" ? nil : category)
                                 viewModel.applyFilters()
@@ -79,7 +82,7 @@ struct DemoView<T: LDSRCHStorable>: View {
                 
                 // MARK: - Search Results
                 
-                LDSRCHResultList(results: viewModel.results)
+                LDSRCHResultList(results: viewModel.results, isRTL: isRTL)
                 
                 Spacer()
             }
@@ -92,6 +95,7 @@ public struct HomeView<T: LDSRCHStorable>: View {
     @ObservedObject var viewModel: DemoSearchViewModel<T>
     @Binding var searchText: String
     @State private var navigateToSearch = false
+    var isRTL: Bool = true
     
     public var body: some View {
         NavigationView {
@@ -152,7 +156,8 @@ public struct HomeView<T: LDSRCHStorable>: View {
                         searchBarPlaceholderBackgroundColor: .indigo,
                         recentListHeaderColor: .red,
                         recentListTextColor: .brown,
-                        recentListItemDeleteTint: .yellow
+                        recentListItemDeleteTint: .yellow,
+                        isRTL: isRTL
                     ),
                     isActive: $navigateToSearch
                 ) {

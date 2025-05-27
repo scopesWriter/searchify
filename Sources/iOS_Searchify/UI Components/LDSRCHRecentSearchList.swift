@@ -18,6 +18,7 @@ public struct LDSRCHRecentSearchList: View {
     public var clearButtonColor: Color
     public var itemDeleteIcon: String
     public var itemDeleteTint: Color
+    public var isRTL: Bool
 
     @State private var recentSearches: [String] = []
 
@@ -31,6 +32,7 @@ public struct LDSRCHRecentSearchList: View {
         clearButtonColor: Color = .red,
         itemDeleteIcon: String = "xmark.circle.fill",
         itemDeleteTint: Color = .red,
+        isRTL: Bool = true,
         onSelect: @escaping (String) -> Void
     ) {
         self.storageKey = storageKey
@@ -42,6 +44,7 @@ public struct LDSRCHRecentSearchList: View {
         self.clearButtonColor = clearButtonColor
         self.itemDeleteIcon = itemDeleteIcon
         self.itemDeleteTint = itemDeleteTint
+        self.isRTL = isRTL
         self.onSelect = onSelect
     }
 
@@ -100,6 +103,7 @@ public struct LDSRCHRecentSearchList: View {
             }
         }
         .onAppear(perform: load)
+        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
     }
 
     private func load() {

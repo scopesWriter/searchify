@@ -19,6 +19,19 @@ struct LDSRCHRatingFilterView: View {
     public let title: String
     @Binding public var selectedOption: RatingOption?
     public let options: [RatingOption]
+    public var isRTL: Bool
+    
+    public init(
+        title: String,
+        selectedOption: Binding<RatingOption?>,
+        options: [RatingOption],
+        isRTL: Bool = true
+    ) {
+        self.title = title
+        _selectedOption = selectedOption
+        self.options = options
+        self.isRTL = isRTL
+    }
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -53,5 +66,6 @@ struct LDSRCHRatingFilterView: View {
             }
         }
         .padding(.horizontal)
+        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
     }
 }

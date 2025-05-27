@@ -17,6 +17,7 @@ public struct LDSRCHSortMenu: View {
     public var cornerRadius: CGFloat
     /// Optional icon to display before the menu label
     public var menuIcon: Image?
+    public var isRTL: Bool
     
     public init(
         selectedIndex: Binding<Int>,
@@ -26,7 +27,8 @@ public struct LDSRCHSortMenu: View {
         backgroundColor: Color = Color(.systemGray5),
         textColor: Color = .primary,
         cornerRadius: CGFloat = 8,
-        menuIcon: Image? = nil
+        menuIcon: Image? = nil,
+        isRTL: Bool = true
     ) {
         _selectedIndex = selectedIndex
         self.options = options
@@ -36,6 +38,7 @@ public struct LDSRCHSortMenu: View {
         self.textColor = textColor
         self.cornerRadius = cornerRadius
         self.menuIcon = menuIcon
+        self.isRTL = isRTL
     }
     
     public var body: some View {
@@ -82,5 +85,6 @@ public struct LDSRCHSortMenu: View {
             .cornerRadius(cornerRadius)
         }
         .dynamicTypeSize(.xSmall ... .large)
+        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
     }
 }
