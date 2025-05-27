@@ -62,22 +62,41 @@ public struct LDSRCHSortMenu: View {
             }
         } label: {
             HStack {
-                if let menuIcon = menuIcon {
-                    menuIcon
-                        .resizable()
-                        .scaledToFit()
-                        .frame(minWidth: 16, idealWidth: 20, maxWidth: 24)
-                        .frame(minHeight: 16, idealHeight: 20, maxHeight: 24)
-                        .padding(.trailing, 4)
+                if isRTL {
+                    Image(systemName: "chevron.down")
+                        .foregroundColor(textColor)
+                        .dynamicTypeSize(.xSmall ... .large)
+                    Text(options[selectedIndex])
+                        .font(font)
+                        .foregroundColor(textColor)
+                        .dynamicTypeSize(.xSmall ... .large)
+                    if let menuIcon = menuIcon {
+                        menuIcon
+                            .resizable()
+                            .scaledToFit()
+                            .frame(minWidth: 16, idealWidth: 20, maxWidth: 24)
+                            .frame(minHeight: 16, idealHeight: 20, maxHeight: 24)
+                            .padding(.leading, 4)
+                            .dynamicTypeSize(.xSmall ... .large)
+                    }
+                } else {
+                    if let menuIcon = menuIcon {
+                        menuIcon
+                            .resizable()
+                            .scaledToFit()
+                            .frame(minWidth: 16, idealWidth: 20, maxWidth: 24)
+                            .frame(minHeight: 16, idealHeight: 20, maxHeight: 24)
+                            .padding(.trailing, 4)
+                            .dynamicTypeSize(.xSmall ... .large)
+                    }
+                    Text(options[selectedIndex])
+                        .font(font)
+                        .foregroundColor(textColor)
+                        .dynamicTypeSize(.xSmall ... .large)
+                    Image(systemName: "chevron.down")
+                        .foregroundColor(textColor)
                         .dynamicTypeSize(.xSmall ... .large)
                 }
-                Text(options[selectedIndex])
-                    .font(font)
-                    .foregroundColor(textColor)
-                    .dynamicTypeSize(.xSmall ... .large)
-                Image(systemName: "chevron.down")
-                    .foregroundColor(textColor)
-                    .dynamicTypeSize(.xSmall ... .large)
             }
             .padding(.horizontal)
             .padding(.vertical, 6)
