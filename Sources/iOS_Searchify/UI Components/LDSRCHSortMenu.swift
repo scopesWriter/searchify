@@ -47,7 +47,7 @@ public struct LDSRCHSortMenu: View {
                     HStack {
                         Text(options[index])
                             .font(font)
-                            .dynamicTypeSize(.xSmall ... .xxLarge)
+                            .dynamicTypeSize(.xSmall ... .large)
                         if selectedIndex == index {
                             Image(systemName: "checkmark")
                                 .dynamicTypeSize(.xSmall ... .large)
@@ -66,7 +66,7 @@ public struct LDSRCHSortMenu: View {
                         .frame(minWidth: 16, idealWidth: 20, maxWidth: 24)
                         .frame(minHeight: 16, idealHeight: 20, maxHeight: 24)
                         .padding(.trailing, 4)
-                        .dynamicTypeSize(.xSmall ... .xxLarge)
+                        .dynamicTypeSize(.xSmall ... .large)
                 }
                 Text(options[selectedIndex])
                     .font(font)
