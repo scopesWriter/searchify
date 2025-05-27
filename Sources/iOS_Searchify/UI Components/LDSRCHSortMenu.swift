@@ -48,12 +48,22 @@ public struct LDSRCHSortMenu: View {
                     selectedIndex = index
                 }) {
                     HStack {
-                        Text(options[index])
-                            .font(font)
-                            .dynamicTypeSize(.xSmall ... .large)
-                        if selectedIndex == index {
-                            Image(systemName: "checkmark")
+                        if isRTL {
+                            if selectedIndex == index {
+                                Image(systemName: "checkmark")
+                                    .dynamicTypeSize(.xSmall ... .large)
+                            }
+                            Text(options[index])
+                                .font(font)
                                 .dynamicTypeSize(.xSmall ... .large)
+                        } else {
+                            Text(options[index])
+                                .font(font)
+                                .dynamicTypeSize(.xSmall ... .large)
+                            if selectedIndex == index {
+                                Image(systemName: "checkmark")
+                                    .dynamicTypeSize(.xSmall ... .large)
+                            }
                         }
                     }
                     .dynamicTypeSize(.xSmall ... .large)
