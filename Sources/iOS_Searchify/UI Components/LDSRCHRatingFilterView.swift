@@ -66,6 +66,6 @@ struct LDSRCHRatingFilterView: View {
             }
         }
         .padding(.horizontal)
-        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
+        .environment(\.layoutDirection, Locale.isRightToLeft ? .rightToLeft : .leftToRight)
     }
 }

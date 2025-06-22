@@ -72,6 +72,6 @@ public struct LDSRCHFilterChip: View {
             .foregroundColor(isSelected ? selectedTextColor : unselectedTextColor)
             .cornerRadius(16)
         }
-        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
+        .environment(\.layoutDirection, Locale.isRightToLeft ? .rightToLeft : .leftToRight)
     }
 }

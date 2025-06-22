@@ -85,7 +85,7 @@ public struct LDSRCHSearchBar: View {
         }
         .padding(.horizontal)
         .dynamicTypeSize(.xSmall ... .large)
-        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
+        .environment(\.layoutDirection, Locale.isRightToLeft ? .rightToLeft : .leftToRight)
     }
 
     private func handleSearchSubmit() {

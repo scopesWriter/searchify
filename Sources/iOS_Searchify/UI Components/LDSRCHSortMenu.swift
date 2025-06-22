@@ -114,6 +114,6 @@ public struct LDSRCHSortMenu: View {
             .cornerRadius(cornerRadius)
         }
         .dynamicTypeSize(.xSmall ... .large)
-        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
+        .environment(\.layoutDirection, Locale.isRightToLeft ? .rightToLeft : .leftToRight)
     }
 }

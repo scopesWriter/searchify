@@ -103,7 +103,7 @@ public struct LDSRCHRecentSearchList: View {
             }
         }
         .onAppear(perform: load)
-        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
+        .environment(\.layoutDirection, Locale.isRightToLeft ? .rightToLeft : .leftToRight)
     }
 
     private func load() {

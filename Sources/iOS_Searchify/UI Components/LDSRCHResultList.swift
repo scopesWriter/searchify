@@ -50,7 +50,7 @@ public struct LDSRCHResultList<Result: LDSRCHStorable>: View {
         .scrollContentBackground(.hidden) // Hides default background
         .background(listBackground ?? Color.white)
         .dynamicTypeSize(.xSmall ... .accessibility1)
-        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
+        .environment(\.layoutDirection, Locale.isRightToLeft ? .rightToLeft : .leftToRight)
     }
 }
 

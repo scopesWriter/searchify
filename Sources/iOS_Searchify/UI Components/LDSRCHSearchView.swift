@@ -158,6 +158,6 @@ public struct LDSRCHView: View {
         .onAppear {
             isSearchFocused = true
         }
-        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
+        .environment(\.layoutDirection, Locale.isRightToLeft ? .rightToLeft : .leftToRight)
     }
 }

@@ -203,7 +203,7 @@ public struct LDSRCHFilterChipGroup: View {
                 .padding(.horizontal)
             }
         }
-        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
+        .environment(\.layoutDirection, Locale.isRightToLeft ? .rightToLeft : .leftToRight)
     }
     
     private var chipViews: some View {
